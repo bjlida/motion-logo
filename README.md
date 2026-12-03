@@ -1,12 +1,12 @@
-# Motion Logo
+# Motion Logo Skill
 
 [简体中文](README.zh-CN.md) · **English**
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Motion Logo: an agent skill for designing animated mascot logos, shown with four specimen icons on a keyline board">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Motion Logo Skill: an agent skill for designing animated mascot logos, shown with four specimen icons on a keyline board">
 </p>
 
-> An Agent Skill for designing **animated logos**. It takes the "grid of glossy mascot app icons on a black stage" look and turns it into reusable structural rules and motion parameters — so an agent can consistently produce original logos at that level, instead of a generic gradient blob.
+> **This is a skill project, not a logo pack.** The repo *is* an agent skill — a folder of instructions that teaches an AI agent how to design animated logos. It takes the "grid of glossy mascot app icons on a black stage" look and turns it into reusable structural rules and motion parameters, so an agent produces original logos at that level instead of a generic gradient blob. The icons in the gallery below are what the method outputs: proof that it works, and starting points you can copy.
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
 ![Format](https://img.shields.io/badge/output-SVG%20%2B%20HTML-1B2E6E?style=flat-square)
@@ -118,24 +118,43 @@ Full vocabulary in [`references/motion-study-system.md`](references/motion-study
 
 ### Option 1 — clone (recommended)
 
+Where it goes depends on the agent. WorkBuddy and Claude Code both auto-index a skills directory; Codex does not have one, so it needs a pointer in `AGENTS.md`; 豆包 has no filesystem at all.
+
+| Agent | Clone into | How it gets picked up |
+|---|---|---|
+| **WorkBuddy** | `~/.workbuddy/skills/motion-logo` | Skills directory is indexed on launch. User scope, available in every project. |
+| **Claude Code** | `~/.claude/skills/motion-logo` | Same auto-index. Invoke as `/motion-logo`, or just describe a logo task. Use `.claude/skills/motion-logo` for project scope. |
+| **Codex CLI** | `skills/motion-logo` (any path works) | No skills directory. Codex reads `AGENTS.md`, so add the block from **C** and point it at the cloned `SKILL.md`. |
+| **豆包 / Doubao** | — | Chat-only, no filesystem. Skip the clone and paste the spec in, per **B**. |
+
 ```bash
-# WorkBuddy — user level, available in every project
+# WorkBuddy — user level
 git clone https://github.com/bjlida/motion-logo.git ~/.workbuddy/skills/motion-logo
 
 # Claude Code — user level
 git clone https://github.com/bjlida/motion-logo.git ~/.claude/skills/motion-logo
 
-# Current project only
+# Claude Code — project level
 git clone https://github.com/bjlida/motion-logo.git .claude/skills/motion-logo
+
+# Codex CLI — project level; then reference it from AGENTS.md (see prompt C)
+git clone https://github.com/bjlida/motion-logo.git skills/motion-logo
 ```
 
 Windows PowerShell:
 
 ```powershell
+# WorkBuddy
 git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy\skills\motion-logo"
+
+# Claude Code
+git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.claude\skills\motion-logo"
+
+# Codex CLI
+git clone https://github.com/bjlida/motion-logo.git skills\motion-logo
 ```
 
-> After cloning, confirm `SKILL.md` starts with frontmatter containing `name: motion-logo`. Most agents index their skills directory on next launch; no extra configuration needed.
+> After cloning, confirm `SKILL.md` starts with frontmatter containing `name: motion-logo`. WorkBuddy and Claude Code index their skills directory on next launch — no extra configuration. Codex needs the one-time `AGENTS.md` entry from **C**.
 
 ### Option 2 — skip installation
 
@@ -157,13 +176,15 @@ logos and app icons.
 
 Please do the following, in order:
 1. Clone https://github.com/bjlida/motion-logo.git into a folder named
-   motion-logo inside your skills directory:
+   motion-logo:
    - WorkBuddy: ~/.workbuddy/skills/motion-logo
    - Claude Code: ~/.claude/skills/motion-logo
-   - Anything else: wherever that agent keeps skills/rules; for project scope use
-     .claude/skills/motion-logo
+     (project scope: .claude/skills/motion-logo)
+   - Codex CLI: skills/motion-logo, then add the reference block from prompt C
+     to AGENTS.md — Codex will not pick it up otherwise
+   - Any other agent: wherever that agent keeps skills/rules
 2. Read motion-logo/SKILL.md, confirm the frontmatter contains name: motion-logo,
-   and verify the 4 files under references/ and assets/ are present.
+   and verify the files under references/ and assets/ are all present.
 3. Report back: the absolute install path, the file list, and the exact conditions
    under which you will load this skill.
 4. From now on, whenever a request involves designing a logo, app icon, mascot,
@@ -195,14 +216,16 @@ Now start with this task: <your request here>
 
 ### C. Project-level injection (AGENTS.md / CLAUDE.md / .cursor/rules)
 
-Make every agent in the repo follow the same bar:
+This is the step **Codex CLI requires** — it has no skills directory, so `AGENTS.md` is the only way it learns the skill exists. The same block works for Claude Code (`CLAUDE.md`), Cursor (`.cursor/rules`), and anything else that reads a project instruction file.
 
 ```markdown
 ## Motion Logo skill
 
 When a task involves logos, app icons, mascots, animated icons, motion design case
 studies, or recoloring an existing logo:
-1. Read `.claude/skills/motion-logo/SKILL.md` and follow its 10-step workflow. Do not skip steps.
+1. Read `skills/motion-logo/SKILL.md` and follow its 10-step workflow. Do not skip
+   steps. (Swap in the real path: `.claude/skills/motion-logo/SKILL.md` for Claude
+   Code project installs, `~/.workbuddy/skills/motion-logo/SKILL.md` for WorkBuddy.)
 2. Take design parameters from `references/motion-study-system.md`: the four-layer
    material stack and the motion table.
 3. Hard constraints: borrow structure and feel only; never reuse the reference work's
@@ -214,13 +237,28 @@ studies, or recoloring an existing logo:
 
 ### D. Everyday trigger, once installed
 
+The same request, phrased for each agent's calling convention:
+
 ```text
+# WorkBuddy — describe the task; the skill auto-loads from its skills directory
 Use motion-logo to design 6 directions of animated icons for "<product>"
 ```
 
 ```text
+# Claude Code — slash command
 /motion-logo design an animated logo for a <industry> brand using the structure
 from this case study
+```
+
+```text
+# Codex CLI — no slash command; name the file explicitly
+Read skills/motion-logo/SKILL.md and design 6 directions of animated icons for
+"<product>"
+```
+
+```text
+# 豆包 — after pasting the spec (prompt B); plain language is enough
+按上面的规范，为「<产品>」设计 6 个方向的动效图标
 ```
 
 ---
@@ -426,6 +464,8 @@ motion-logo/
 │       ├── hero-zh.svg             # Same hero, Chinese copy
 │       ├── method.svg              # Four-layer + three-beat explainer
 │       └── method-zh.svg           # Same explainer, Chinese copy
+├── tools/
+│   └── svg2png.html                # Batch SVG→PNG exporter, runs entirely in the browser
 └── examples/
     ├── knock-english/              # Full worked example: 6 directions, brand recolor, live scene
     │   ├── showcase.html
@@ -440,6 +480,9 @@ motion-logo/
 
 **Why SVG instead of PNG?**
 Vector scales infinitely, animates, versions, and diffs. Export raster at the end if you need it — don't lock the resolution in at the start.
+
+**How do I export PNGs?**
+Open `tools/svg2png.html` in a browser. It rasterizes with Canvas in the same page — no ffmpeg, no headless browser, no child processes, nothing to install. Choose a scale (1–4×) and background, then download one icon or the whole set as a ZIP. This matters in sandboxed environments where spawning native binaries is blocked: the conversion still works because the work happens in the browser, not the shell.
 
 **Does it work in Figma?**
 Yes. Drop the SVG into Figma and it arrives as editable vectors. Figma won't run the `<style>` animation, but the four-layer grouping lets you keyframe it natively in a minute.

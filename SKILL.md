@@ -4,7 +4,9 @@ description: 动效 Logo 设计技能（animated logo / mascot icon skill）。�
 agent_created: true
 ---
 
-# Motion Logo · 动效 Logo 设计
+# Motion Logo Skill · 动效 Logo 设计技能
+
+**这是一个技能项目**——一个教 AI Agent 设计动效 Logo 的 agent skill，不是一套现成的 Logo 素材库。仓库里的 SVG 是示范输出，用来证明方法可行、也用来当起点改。
 
 从参考案例或产品概念出发，产出**可直接使用的动效 Logo**：独立 SVG（自带动效）+ 展示页 +（可选）交互场景预览。核心原则：**借结构与手感，不照搬品牌、图形与文案。**
 
@@ -101,6 +103,38 @@ XML 不合法最常见三个原因：属性值里漏引号、`&` 未转义成 `&
 
 用 present_files 呈现展示页 + 推荐方案的 SVG 源文件；正文总结设计决策与后续可选项（尺寸导出、组件化、场景接入）。
 
+### 11. 位图导出（仅当用户明确要 PNG/JPG）
+
+**先判环境，再选通路**——不要默认 `ffmpeg` / 无头浏览器可用。
+
+| 环境 | 通路 | 判断方法 |
+|---|---|---|
+| 能创建子进程 | `rsvg-convert` / `magick` / 无头浏览器截图 | 试跑 `--version`，能返回版本即可 |
+| **不能创建子进程**（沙箱、受限主机、`AccessViolation`） | **浏览器内 Canvas 导出**，用 `tools/svg2png.html` | 见下方"进程不可用"三步判定 |
+
+**进程不可用时的三步判定**（按顺序，任何一步命中就换浏览器方案）：
+
+1. `bash -c 'echo ok'` 返回空输出 + 退出码 `-1073741819`（0xC0000005）→ 宿主拦截了 `CreateProcess`。
+2. PowerShell 里 `& git --version` 抛 `System.AccessViolationException`，栈顶是 `Microsoft.Win32.NativeMethods.CreateProcess` → 同上，是拦截实现的问题，**不是磁盘上的程序坏了**，重装 ffmpeg/浏览器都不会好。
+3. `Add-Type` / `Assembly.Load*` / `Start-Process` / `Invoke-CimMethod Win32_Process Create` 被安全策略直接拒绝 → 动态加载与进程创建都在白名单外，纯托管渲染（WPF `RenderTargetBitmap`）也一起没了。
+
+三条都中，说明这台机器**没有任何本机渲染能力**，别再花时间试 origin 方案。
+
+**浏览器方案怎么做**：用 `tools/svg2png.html`。
+
+```bash
+# 通过本地 HTTP 打开时页面会自动抓取仓库里全部 SVG
+python -m http.server 8000    # 若 python 也不可用，直接让用户双击打开 HTML
+```
+
+- 页面在 `http(s)` 下自动 `fetch` `MANIFEST` 里的 21 个 SVG，打开即成品；`file://` 下浏览器禁止同目录读取，会降级为手动选择/拖拽。
+- **页面自带 21 个 SVG 的 base64 内嵌副本**（`<script id="embedded-data">`），所以处在临时路径、`file://`、甚至断网时也能直接渲染——这是预览面板里的默认通路。改过 SVG 之后跑一次 `tools/build-embed.ps1` 重建内嵌数据。
+- 渲染核心：`normalizeSvg()` 统一 `viewBox`/`width`/`height` → base64 data URI → `Image` → `canvas.drawImage` → `toBlob('image/png')`。全程单进程、零依赖。
+- 导出规格：1/2/3/4 倍率（默认 2×）、透明/白/浅灰/深色/自定义底色、单张下载 + store 模式 ZIP 打包（`makeZip()` 自带 CRC32，不引第三方库）。
+- **不要用 blob URL 喂 canvas**：`file://` 页面的 blob 会继承 opaque origin，导致 canvas 被污染、`toBlob` 抛 SecurityError。必须走 `data:image/svg+xml;base64,`。
+
+**为什么这条比原来更好**：ffmpeg/截图方案依赖本机二进制，换台机器就废；浏览器方案依赖的是"用户有浏览器"这个更硬的假设，且渲染质量用的是浏览器自己的 SVG 引擎，渐变、圆角、字体度量天然一致。
+
 ## 交付前自检（逐条打勾，缺项就回去补）
 
 | # | 检查项 | 判定 |
@@ -127,3 +161,4 @@ XML 不合法最常见三个原因：属性值里漏引号、`&` 未转义成 `&
 - **`transform-box: fill-box`** 必须显式写，否则 `transform-origin: center bottom` 在很多浏览器里会以整个 viewBox 为参照，动效跑偏。
 - **`color-mix()`** 在 2022 年前的浏览器里会让整条声明失效。展示页若要兼容旧环境，用预计算好的 rgba 替代。
 - **多图标同页**时，各 SVG 内部的 `id`（渐变）互不冲突，但**同一页面内联多个 SVG 会冲突**——内联时必须给 id 加前缀。
+- **不要假设本机能跑 native 二进制**。受限沙箱里 `ffmpeg` / `python` / `node` / 无头浏览器全都起不来，症状是退出码 `-1073741819` 或 `System.AccessViolationException`。遇到就先执行第 11 步的三步判定，别反复重装工具。位图导出走 `tools/svg2png.html`。

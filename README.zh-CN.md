@@ -1,12 +1,12 @@
-# Motion Logo
+# Motion Logo Skill
 
 **简体中文** · [English](README.md)
 
 <p align="center">
-  <img src="./assets/readme/hero-zh.svg" width="100%" alt="Motion Logo：给 AI Agent 用的动效 Logo 设计技能，右侧为四个规格图标的样例板">
+  <img src="./assets/readme/hero-zh.svg" width="100%" alt="Motion Logo Skill：给 AI Agent 用的动效 Logo 设计技能，右侧为四个规格图标的样例板">
 </p>
 
-> 一个给 AI Agent 用的「动效 Logo」设计技能。把"黑色舞台上排开的 glossy 吉祥物图标"这类高质感作品，拆成可复用的结构参数与动效手感，让 Agent 每次都能稳定产出同水准的**原创**动效 Logo。
+> **这是个技能项目，不是一套 Logo 素材。** 整个仓库就是一个 agent skill——一份教 AI Agent 学会设计动效 Logo 的说明书。它把「黑色舞台上排开的 glossy 吉祥物图标」这类高级感，拆成可复用的结构规则与动效参数，让 Agent 每次都能稳定产出同水准的**原创**作品，而不是一坨渐变。下面画廊里的那些图标，就是这套方法跑出来的结果——既是证据，也是可以直接改的起点。
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
 ![Format](https://img.shields.io/badge/output-SVG%20%2B%20HTML-1B2E6E?style=flat-square)
@@ -118,6 +118,15 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 
 ### 方式一：命令行克隆（推荐）
 
+装在哪儿取决于 Agent。WorkBuddy 和 Claude Code 都有会自动索引的 skills 目录；Codex 没有这个目录，得在 `AGENTS.md` 里指给它看；豆包则完全没有文件系统。
+
+| Agent | 克隆到 | 怎么被识别 |
+|---|---|---|
+| **WorkBuddy** | `~/.workbuddy/skills/motion-logo` | 启动时索引 skills 目录，用户级，所有项目可用 |
+| **Claude Code** | `~/.claude/skills/motion-logo` | 同样自动索引，用 `/motion-logo` 调用；项目级用 `.claude/skills/motion-logo` |
+| **Codex CLI** | `skills/motion-logo`（放哪都行） | 没有 skills 目录。Codex 只读 `AGENTS.md`，所以要加方案 C 那段并指向克隆下来的 `SKILL.md` |
+| **豆包** | — | 只能聊天、不能读盘。跳过克隆，直接按方案 B 粘规范 |
+
 ```bash
 # WorkBuddy —— 用户级，所有项目可用
 git clone https://github.com/bjlida/motion-logo.git ~/.workbuddy/skills/motion-logo
@@ -125,17 +134,27 @@ git clone https://github.com/bjlida/motion-logo.git ~/.workbuddy/skills/motion-l
 # Claude Code —— 用户级
 git clone https://github.com/bjlida/motion-logo.git ~/.claude/skills/motion-logo
 
-# 仅当前项目生效
+# Claude Code —— 仅当前项目生效
 git clone https://github.com/bjlida/motion-logo.git .claude/skills/motion-logo
+
+# Codex CLI —— 项目级，克隆后还要在 AGENTS.md 里加引用（见方案 C）
+git clone https://github.com/bjlida/motion-logo.git skills/motion-logo
 ```
 
 Windows PowerShell：
 
 ```powershell
+# WorkBuddy
 git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy\skills\motion-logo"
+
+# Claude Code
+git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.claude\skills\motion-logo"
+
+# Codex CLI
+git clone https://github.com/bjlida/motion-logo.git skills\motion-logo
 ```
 
-> 装完确认 `SKILL.md` 首行 frontmatter 里有 `name: motion-logo`。多数 Agent 会在下次启动时自动索引技能目录，无需重启进程以外的额外配置。
+> 装完确认 `SKILL.md` 首行 frontmatter 里有 `name: motion-logo`。WorkBuddy 和 Claude Code 下次启动会自动索引，不用额外配置；Codex 需要一次性写好方案 C 里的 `AGENTS.md` 条目。
 
 ### 方式二：不需要安装
 
@@ -155,11 +174,14 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 我要安装一个 Agent Skill，名叫 motion-logo，用于设计动效 Logo / App 图标。
 
 请按顺序执行：
-1. 把 https://github.com/bjlida/motion-logo.git 克隆到你的 skills 目录下的 motion-logo/：
+1. 把 https://github.com/bjlida/motion-logo.git 克隆到名叫 motion-logo 的目录：
    - WorkBuddy: ~/.workbuddy/skills/motion-logo
    - Claude Code: ~/.claude/skills/motion-logo
-   - 其他 Agent：放到它约定的 skills / rules 目录，项目级则用 .claude/skills/motion-logo
-2. 读取 motion-logo/SKILL.md，确认 frontmatter 含 name: motion-logo，并核对 references/ 与 assets/ 下的 4 个文件都在。
+     （项目级则用 .claude/skills/motion-logo）
+   - Codex CLI: skills/motion-logo，然后必须把方案 C 那段引用加进 AGENTS.md，
+     否则 Codex 不会加载它
+   - 其他 Agent：放到它约定的 skills / rules 目录
+2. 读取 motion-logo/SKILL.md，确认 frontmatter 含 name: motion-logo，并核对 references/ 与 assets/ 下的文件都在。
 3. 向我汇报：安装的绝对路径、文件清单、以及你打算在什么条件下加载它。
 4. 从此以后，遇到「设计 logo / App 图标 / 吉祥物 / 动效图标 / 解读动效设计案例 / 给现有 logo 改配色」这类请求，
    先读 SKILL.md 再动手，不要凭记忆发挥。
@@ -188,13 +210,16 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 
 ### C. 项目级注入（AGENTS.md / CLAUDE.md / .cursor/rules）
 
-让整个仓库的 Agent 默认带上这套标准：
+**Codex CLI 必须走这一步**——它没有 skills 目录，`AGENTS.md` 是唯一能告诉它"有这么个技能"的地方。同一段东西对 Claude Code（`CLAUDE.md`）、Cursor（`.cursor/rules`）以及其他读项目指令文件的 Agent 都通用。
 
 ```markdown
 ## Motion Logo 技能
 
 当任务涉及 logo、App 图标、吉祥物、动效图标、动效设计案例解读、给 logo 改配色时：
-1. 先读 `.claude/skills/motion-logo/SKILL.md`，按其 10 步工作流执行，不要跳步。
+1. 先读 `skills/motion-logo/SKILL.md`，按其 10 步工作流执行，不要跳步。
+   （路径按实际装的位置替换：Claude Code 项目级是
+   `.claude/skills/motion-logo/SKILL.md`，WorkBuddy 是
+   `~/.workbuddy/skills/motion-logo/SKILL.md`。）
 2. 设计参数以 `references/motion-study-system.md` 为准：四层材质栈 + 动效硬参数表。
 3. 硬约束：只借结构与手感、禁止复用参考作品的图形/品牌/文案；每个 SVG 必须含
    `prefers-reduced-motion` 降级；单图标同时运动的元素 ≤2。
@@ -203,12 +228,26 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 
 ### D. 装好之后，日常一句话触发
 
+同一个需求，按各家的调用方式写：
+
 ```text
+# WorkBuddy —— 直接描述任务，技能会自动从 skills 目录加载
 用 motion-logo 给「<产品名>」设计 6 个方向的动效图标
 ```
 
 ```text
+# Claude Code —— 斜杠命令
 /motion-logo 帮我按这个案例的结构，做一个 <行业> 品牌的动效 Logo
+```
+
+```text
+# Codex CLI —— 没有斜杠命令，必须点名文件
+读 skills/motion-logo/SKILL.md，为「<产品名>」设计 6 个方向的动效图标
+```
+
+```text
+# 豆包 —— 粘完方案 B 的规范后，直接说人话就行
+按上面的规范，为「<产品名>」设计 6 个方向的动效图标
 ```
 
 ---
@@ -402,6 +441,8 @@ motion-logo/
 │       ├── hero.svg                # 英文版标题图
 │       ├── method-zh.svg           # 四层 + 三拍说明图（中文版）
 │       └── method.svg              # 英文版说明图
+├── tools/
+│   └── svg2png.html                # 浏览器内批量导出 SVG → PNG，零依赖
 └── examples/
     ├── knock-english/              # 完整实拍案例：6 方向 + 官网配色 + 交互场景
     │   ├── showcase.html
@@ -416,6 +457,9 @@ motion-logo/
 
 **为什么输出 SVG 而不是 PNG？**
 矢量可无限缩放、可动画、可版本管理、可 diff。需要位图时再导出，别一开始就锁死分辨率。
+
+**怎么导出 PNG？**
+打开 `tools/svg2png.html`。它在浏览器里用 Canvas 完成光栅化——不需要 ffmpeg、不需要无头浏览器、不需要任何子进程，也不用装东西。选好倍率（1–4×）和背景，单张下载或整包 ZIP。这条路径在沙箱环境里尤其重要：即使本机禁止启动任何原生二进制，转换照样能跑，因为活儿是在浏览器里干的，不是 shell。
 
 **能在 Figma 里用吗？**
 可以。SVG 直接拖进 Figma 就是可编辑矢量；`<style>` 里的动画 Figma 不执行，但图层结构（四层分组）能让你在 Figma 里重新打关键帧。

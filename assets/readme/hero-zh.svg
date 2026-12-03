@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="heroTitle heroDesc">
-  <title id="heroTitle">Motion Logo — 给 AI Agent 用的动效 Logo 设计技能</title>
+  <title id="heroTitle">Motion Logo Skill — 给 AI Agent 用的动效 Logo 设计技能</title>
   <desc id="heroDesc">深色英雄图。左侧为项目名与一句话说明及元信息；右侧为规格板，展示十个画廊图标中的四个，并标注画布与动效约束。</desc>
 
   <defs>
@@ -22,7 +22,7 @@
 
   <g id="title-block">
     <text x="64" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="3" fill="#6C8CFF">AGENT SKILL · 动效设计</text>
-    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#EDF2F8">Motion Logo</text>
+    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#EDF2F8">Motion Logo <tspan fill="#6C8CFF">Skill</tspan></text>
     <text x="64" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#93A1B3">把「黑底上的发光吉祥物图标」，</text>
     <text x="64" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#93A1B3">拆成 Agent 照着就能做的规则与数字。</text>
     <text x="64" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#5E6A7A">10 个品牌 · 12 种动效词汇 · 零依赖</text>
