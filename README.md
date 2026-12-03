@@ -59,7 +59,7 @@ motion-logo breaks the process into steps an agent can actually follow and param
 
 | Without the skill | With motion-logo |
 |---|---|
-| One option, judged purely on vibes | ≥6 **genuinely different** directions, each with a stated rationale |
+| One option, judged purely on vibes | 3–12 **genuinely different** directions, each with a stated rationale |
 | Inconsistent radii, spacing, sizes | Fixed `viewBox`, squircle radius, and safe area — order first |
 | Motion either piled on or missing | 1 idle loop + 1 accent per icon, with hard numbers |
 | A new style every conversation | Four-layer material stack + three-tier color model — reproducible |
@@ -223,8 +223,8 @@ This is the step **Codex CLI requires** — it has no skills directory, so `AGEN
 
 When a task involves logos, app icons, mascots, animated icons, motion design case
 studies, or recoloring an existing logo:
-1. Read `skills/motion-logo/SKILL.md` and follow its 10-step workflow. Do not skip
-   steps. (Swap in the real path: `.claude/skills/motion-logo/SKILL.md` for Claude
+1. Read `skills/motion-logo/SKILL.md` and follow its workflow. Do not skip steps.
+   (Swap in the real path: `.claude/skills/motion-logo/SKILL.md` for Claude
    Code project installs, `~/.workbuddy/skills/motion-logo/SKILL.md` for WorkBuddy.)
 2. Take design parameters from `references/motion-study-system.md`: the four-layer
    material stack and the motion table.
@@ -265,19 +265,32 @@ Read skills/motion-logo/SKILL.md and design 6 directions of animated icons for
 
 ## Workflow
 
-The skill runs a fixed 10-step process. You only supply the input for step 1.
+The skill runs on **task tiers, not a fixed checklist**. Asking for a favicon should not drag you through a six-direction brand exploration — over-applying the process is the failure mode most design skills have.
+
+| Tier | You ask for | Steps run | Output |
+|---|---|---|---|
+| **L1** single icon | "a favicon", "an avatar", "one icon" | 1 → 4 → 5 → 9 | 1 SVG |
+| **L2** brand direction | "design a logo", "give me options" | 1 → 3 → 4 → 5 → 6 → 9 | 3–6 SVGs + showcase |
+| **L3** full delivery | "the whole thing", "put it in the product" | 1–9 | + scene preview |
+| **L4** revise | "recolor it", "too busy", "redo the showcase only" | whichever single step applies, then 9 | changed files |
+| **L5** export | "PNG", "1024px version" | 11 | PNG / ZIP |
+| **L0** read only | "why does this case look good" | 2 | transferable checklist |
+
+When in doubt it takes L2 — the default tier, cheap enough and always yields something usable.
 
 | Step | What happens | What you provide |
 |---|---|---|
-| 1 | Requirements, asked once | Brand name, industry, core concept, brand colors or site screenshot, usage |
-| 2 | Case analysis (optional) | A link or screenshot of a reference |
-| 3 | Diverge into ≥6 directions | — |
-| 4 | Generate SVGs (four layers + inline motion) | — |
+| 1 | Requirements, asked once; gaps filled with **stated** assumptions | Brand name, industry, concept, colors or screenshot, usage |
+| 2 | Case analysis, four-step method, observation vs inference labelled | A link or screenshot |
+| 3 | Diverge into 3–12 directions — the count follows the request | — |
+| 4 | Generate SVGs: four layers, inline motion, ≤6 KB each | — |
 | 5 | Apply the motion parameter table | — |
-| 6 | Build the showcase page | Dark stage or light brand context |
-| 7 | Align brand colors | Site screenshot |
-| 8 | Scene preview (optional) | Just ask: "make it a <scene> preview" |
-| 9 | Deliver showcase + recommended SVG | — |
+| 6 | Build the showcase page | — |
+| 7 | Align brand colors from a screenshot | Site screenshot |
+| 8 | Scene preview | "make it a `<scene>` preview" |
+| 9 | Validate — script for structure, eyes for the rest | — |
+| 10 | Deliver showcase + recommended SVG | — |
+| 11 | Export bitmaps (only when asked) | Scale, background |
 
 **The fastest way to start** — one sentence covering all five inputs, and it won't ask follow-ups:
 
@@ -287,6 +300,43 @@ The brand is "TapEnglish", a web app for typing practice in English; the core id
 light blue-white background. Needs to work as an app icon and on the web. Give me 6
 directions.
 ```
+
+---
+
+## What gets rejected
+
+A skill is only as good as the things it refuses to ship. These are the shapes that look acceptable at a glance and are actually dead on arrival:
+
+1. **Gradient orb with white text on it** — the archetypal AI logo; no character metaphor at all
+2. **Blush or highlights floating on the gradient** instead of inside the silhouette — the layers weren't built
+3. **Four animations on one icon** — rotate + float + breathe + twinkle; reads as noisy, not as effort
+4. **Six "directions" that are one shape in six colors** — violates the one-rule-that-matters
+5. **The product name set as `<text>`** as the main visual — font-dependent, blurs when scaled, may not load inside `<img>`
+6. **An emoji or iconfont as the silhouette** — can't be layered, can't take the brand color, inconsistent across platforms
+7. **A spring on a looping animation** — continuous overshoot, genuinely nauseating; springs belong to one-shot accents
+8. **Card 13 arriving first** because the staggered delays stop at 12
+
+### Checking the output
+
+Two kinds of checks, deliberately separated:
+
+```powershell
+# structural: XML, viewBox, squircle radius, reduced-motion, animation count,
+# gradient stops, file size, <title>, duplicate ids
+./tools/validate-svg.ps1 -Dir ./examples/gallery
+```
+
+```
+FILE                         STATUS     KB  ANIM  PROBLEMS
+------------------------------------------------------------------------------
+nimbus.svg                   PASS        2     2
+byte.svg                     FAIL      1.7     3  anim=3>max
+old-draft.svg                FAIL        2     2  no-reduced-motion
+
+1/3 passed, 2 failed
+```
+
+The rest is **eyes only**, and the skill says so instead of pretending otherwise: whether the blush sits inside the silhouette, whether it still reads at 32px, whether the set looks like one family, whether any trace of the reference survived. A linter that claims to check those is lying.
 
 ---
 
@@ -452,7 +502,7 @@ If you only remember a few lines, these are the ones to check against:
 
 ```
 motion-logo/
-├── SKILL.md                        # Entry point: when to use, 10-step workflow, 4 hard rules
+├── SKILL.md                        # Entry point: task tiers, 11-step workflow, anti-patterns, 4 hard rules
 ├── references/
 │   ├── case-analysis.md            # Four-step method for reading a motion design case
 │   └── motion-study-system.md      # Composition / material stack / motion table / color model
@@ -465,7 +515,8 @@ motion-logo/
 │       ├── method.svg              # Four-layer + three-beat explainer
 │       └── method-zh.svg           # Same explainer, Chinese copy
 ├── tools/
-│   └── svg2png.html                # Batch SVG→PNG exporter, runs entirely in the browser
+│   ├── svg2png.html                # Batch SVG→PNG exporter, runs entirely in the browser
+│   └── validate-svg.ps1            # Pre-delivery linter: XML, viewBox, squircle, motion, size
 └── examples/
     ├── knock-english/              # Full worked example: 6 directions, brand recolor, live scene
     │   ├── showcase.html
@@ -493,8 +544,8 @@ Each icon runs 1–2 transform/opacity animations on the compositor. A dozen on 
 **Won't it look like the reference work?**
 The skill hard-codes what must not transfer: brand names, copy, specific characters, and the original palette. In the case study, all 6 directions were invented for a new product, and the colors came from the user's own website.
 
-**Why force ≥6 directions?**
-With fewer, models hand you 6 parameter tweaks of one shape. Demanding that they be genuinely different is what surfaces actual conceptual difference — and picking one is a human's job anyway.
+**Why 6 directions — and why not always 6?**
+The count follows the ask: 3–4 for a single mark, 6 for a round of options, 6–12 for an icon family. Six is the default because with fewer, models hand you parameter tweaks of one shape instead of real alternatives. What matters is the rule behind the number — no repeated character, no repeated motion metaphor, no repeated hue. Picking one is a human's job anyway.
 
 ## License
 
