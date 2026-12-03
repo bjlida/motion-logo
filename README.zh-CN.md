@@ -2,6 +2,10 @@
 
 **简体中文** · [English](README.md)
 
+<p align="center">
+  <img src="./assets/readme/hero-zh.svg" width="100%" alt="Motion Logo：给 AI Agent 用的动效 Logo 设计技能，右侧为四个规格图标的样例板">
+</p>
+
 > 一个给 AI Agent 用的「动效 Logo」设计技能。把"黑色舞台上排开的 glossy 吉祥物图标"这类高质感作品，拆成可复用的结构参数与动效手感，让 Agent 每次都能稳定产出同水准的**原创**动效 Logo。
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
@@ -11,47 +15,9 @@
 
 纯 Markdown + SVG/HTML 模板，零依赖、无需构建。装载即用，跨 Agent 通用。
 
----
-
-## 目录
-
-- [它解决什么问题](#它解决什么问题)
-- [你能得到什么](#你能得到什么)
-- [核心方法](#核心方法)
-- [仓库结构](#仓库结构)
-- [安装](#安装)
-- [发给各大 AI Agent 的代码](#发给各大-ai-agent-的代码)
-- [使用流程](#使用流程)
-- [案例：敲着学英语](#案例敲着学英语)
-- [提示词案例](#提示词案例)
-- [设计参数速查](#设计参数速查)
-- [FAQ](#faq)
-- [License](#license)
+[示例画廊](#示例画廊) · [核心方法](#核心方法) · [安装](#安装) · [发给 Agent 的代码](#发给各大-ai-agent-的代码) · [案例](#案例敲着学英语)
 
 ---
-
-## 它解决什么问题
-
-直接对 AI 说"帮我设计个 logo"，结果通常是三种：一个通用的字母组合、一个渐变圆角方块、或者一段看起来很忙但站不住的图形。**问题不在模型不会画，而在没有可执行的评判标准。**
-
-motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数：
-
-| 没有技能 | 有 motion-logo |
-|---|---|
-| 一次只给 1 个方案，好坏全凭感觉 | 强制发散 ≥6 个**彼此不同**的方向，并说明推荐理由 |
-| 图形随意，圆角/间距/尺寸各不一样 | 统一 `viewBox`、squircle `rx`、居中区域，秩序先立住 |
-| 动效堆砌，或干脆没有 | 每图标 1 个待机循环 + 1 个弹性点缀，参数写死 |
-| 换一次对话就换一个风格 | 四层材质栈 + 三档配色模型，风格可复现 |
-| 抄参考作品的图形和文案 | 硬性规则：只借结构与手感，图形/品牌/文案全部重写 |
-
-设计语言提炼自 [@ktnr23](https://x.com/ktnr23) 的 *Figma Motion Study* 一类的动效图标作品，但**只迁移结构与手感**——本文档不包含原作品的任何图形、配色或文案。
-
-## 你能得到什么
-
-1. **单个 SVG Logo** — `viewBox="0 0 100 100"`，squircle 底，四层材质，CSS 动效内嵌，自带 `prefers-reduced-motion` 降级。可直接当 favicon、App 图标、头像。
-2. **展示页** — 多方向并排对比，错峰入场 + hover 反馈，明暗双主题。适合给团队/客户看方案。
-3. **场景预览** — 把 Logo 当角色放进真实产品界面（启动页、练习卡、空状态），响应交互并庆祝。
-4. **品牌色对齐** — 给一张官网截图，自动提取「主色/深色/点缀色」三档并映射到图标各层。
 
 ## 示例画廊
 
@@ -85,9 +51,36 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 
 十个方向不是同一图形的参数微调：云、硬币、嫩芽、终端、火苗、心、星球、墨滴、音符、面包。**动效由角色的物理属性决定**——火会摇、水会被压扁、心会跳两下、音符有拍子、星球会转。词汇表真正编码的就是这条判断：动作从角色的物理来，不从"哪个可爱"来。品牌均为虚构，用于演示这套系统跨品类的复用能力。
 
+## 它解决什么问题
+
+直接对 AI 说"帮我设计个 logo"，结果通常是三种：一个通用的字母组合、一个渐变圆角方块、或者一段看起来很忙但站不住的图形。**问题不在模型不会画，而在没有可执行的评判标准。**
+
+motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数：
+
+| 没有技能 | 有 motion-logo |
+|---|---|
+| 一次只给 1 个方案，好坏全凭感觉 | 强制发散 ≥6 个**彼此不同**的方向，并说明推荐理由 |
+| 图形随意，圆角/间距/尺寸各不一样 | 统一 `viewBox`、squircle `rx`、居中区域，秩序先立住 |
+| 动效堆砌，或干脆没有 | 每图标 1 个待机循环 + 1 个弹性点缀，参数写死 |
+| 换一次对话就换一个风格 | 四层材质栈 + 三档配色模型，风格可复现 |
+| 抄参考作品的图形和文案 | 硬性规则：只借结构与手感，图形/品牌/文案全部重写 |
+
+设计语言提炼自 [@ktnr23](https://x.com/ktnr23) 的 *Figma Motion Study* 一类的动效图标作品，但**只迁移结构与手感**——本文档不包含原作品的任何图形、配色或文案。
+
+## 你能得到什么
+
+1. **单个 SVG Logo** — `viewBox="0 0 100 100"`，squircle 底，四层材质，CSS 动效内嵌，自带 `prefers-reduced-motion` 降级。可直接当 favicon、App 图标、头像。
+2. **展示页** — 多方向并排对比，错峰入场 + hover 反馈，明暗双主题。适合给团队/客户看方案。
+3. **场景预览** — 把 Logo 当角色放进真实产品界面（启动页、练习卡、空状态），响应交互并庆祝。
+4. **品牌色对齐** — 给一张官网截图，自动提取「主色/深色/点缀色」三档并映射到图标各层。
+
 ## 核心方法
 
 一句话：**秩序框架 + 四层材质栈 + 三段动效**。
+
+<p align="center">
+  <img src="./assets/readme/method-zh.svg" width="100%" alt="左：同一个图标逐层叠加——渐变底、光泽高光、吉祥物剪影、五官表情；右：三种动效——错峰入场、待机循环、离散点缀">
+</p>
 
 - **秩序框架**：多图标用等距网格，同尺寸、同圆角、同间距；间距 ≈ 单元宽度 1/4～1/3。高级感来自"整齐"，不来自单个图形多复杂。
 - **四层材质栈**：每个图标自底向上分四层，每层独立分组，方便单独打关键帧。
@@ -120,27 +113,6 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 | 页面 | 错峰入场 | `opacity 0→1 + translateY 18px→0`，0.7s `cubic-bezier(.22,1,.36,1)`，卡片延迟 60–120ms |
 
 完整词汇表见 [`references/motion-study-system.md`](references/motion-study-system.md)。
-
-## 仓库结构
-
-```
-motion-logo/
-├── SKILL.md                        # 主入口：何时使用 + 10 步工作流 + 4 条硬性规则
-├── references/
-│   ├── case-analysis.md            # 动效设计案例四步解读法（含 X/Twitter 抓取技巧）
-│   └── motion-study-system.md      # 设计语言：构图/材质栈/动效词汇表/配色模型
-├── assets/
-│   ├── logo-template.svg           # 参数化单图标模板（{{TOKEN}} 占位）
-│   └── showcase-template.html      # 展示页模板（错峰入场，双主题）
-└── examples/
-    ├── knock-english/              # 完整实拍案例：6 方向 + 官网配色 + 交互场景
-    │   ├── showcase.html
-    │   ├── practice-preview.html
-    │   └── logos/01..06.svg
-    └── gallery/                    # 10 个虚构品牌，10 套动效词汇
-        ├── showcase.html
-        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
-```
 
 ## 安装
 
@@ -413,6 +385,32 @@ logo 不动，把展示页改成深色舞台版，卡片错峰入场，每张卡
 - 眨眼用 `steps(1)`，4–4.5s；不要用循环 spring（会晕）
 - 点缀色占比 <5%
 - 每个 SVG 必须有 `@media (prefers-reduced-motion: reduce){ animation: none }`
+
+## 仓库结构
+
+```
+motion-logo/
+├── SKILL.md                        # 主入口：何时使用 + 10 步工作流 + 4 条硬性规则
+├── references/
+│   ├── case-analysis.md            # 动效设计案例四步解读法（含 X/Twitter 抓取技巧）
+│   └── motion-study-system.md      # 设计语言：构图/材质栈/动效词汇表/配色模型
+├── assets/
+│   ├── logo-template.svg           # 参数化单图标模板（{{TOKEN}} 占位）
+│   ├── showcase-template.html      # 展示页模板（错峰入场，双主题）
+│   └── readme/
+│       ├── hero-zh.svg             # 本页顶部的标题图（中文版）
+│       ├── hero.svg                # 英文版标题图
+│       ├── method-zh.svg           # 四层 + 三拍说明图（中文版）
+│       └── method.svg              # 英文版说明图
+└── examples/
+    ├── knock-english/              # 完整实拍案例：6 方向 + 官网配色 + 交互场景
+    │   ├── showcase.html
+    │   ├── practice-preview.html
+    │   └── logos/01..06.svg
+    └── gallery/                    # 10 个虚构品牌，10 套动效词汇
+        ├── showcase.html
+        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
+```
 
 ## FAQ
 

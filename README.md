@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · **English**
 
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Motion Logo: an agent skill for designing animated mascot logos, shown with four specimen icons on a keyline board">
+</p>
+
 > An Agent Skill for designing **animated logos**. It takes the "grid of glossy mascot app icons on a black stage" look and turns it into reusable structural rules and motion parameters — so an agent can consistently produce original logos at that level, instead of a generic gradient blob.
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
@@ -11,47 +15,9 @@
 
 Plain Markdown plus SVG/HTML templates. No dependencies, no build step. Drop it in and any agent that can read files can use it.
 
----
-
-## Contents
-
-- [Why this exists](#why-this-exists)
-- [What you get](#what-you-get)
-- [The method](#the-method)
-- [Repo layout](#repo-layout)
-- [Install](#install)
-- [Prompts to paste into any AI agent](#prompts-to-paste-into-any-ai-agent)
-- [Workflow](#workflow)
-- [Case study: 敲着学英语](#case-study-敲着学英语)
-- [Prompt cookbook](#prompt-cookbook)
-- [Cheat sheet](#cheat-sheet)
-- [FAQ](#faq)
-- [License](#license)
+[Gallery](#gallery) · [The method](#the-method) · [Install](#install) · [Prompts](#prompts-to-paste-into-any-ai-agent) · [Case study](#case-study-敲着学英语)
 
 ---
-
-## Why this exists
-
-Ask an AI for "a logo" and you usually get one of three things: a generic letterform, a gradient rounded square, or a shape that looks busy but has no idea behind it. The problem isn't that the model can't draw. It's that there's no standard to design against and no way to check the result.
-
-motion-logo breaks the process into steps an agent can actually follow and parameters it can actually verify.
-
-| Without the skill | With motion-logo |
-|---|---|
-| One option, judged purely on vibes | ≥6 **genuinely different** directions, each with a stated rationale |
-| Inconsistent radii, spacing, sizes | Fixed `viewBox`, squircle radius, and safe area — order first |
-| Motion either piled on or missing | 1 idle loop + 1 accent per icon, with hard numbers |
-| A new style every conversation | Four-layer material stack + three-tier color model — reproducible |
-| Copies the reference artwork | Hard rule: borrow structure and feel only; redraw everything |
-
-The design language is distilled from animated icon work in the vein of [@ktnr23](https://x.com/ktnr23)'s *Figma Motion Study*. **Only structure and timing are transferred** — none of the original artwork, palette, or copy ships in this repo.
-
-## What you get
-
-1. **A single SVG logo** — `viewBox="0 0 100 100"`, squircle base, four material layers, CSS animation inlined, `prefers-reduced-motion` fallback included. Works as a favicon, an app icon, or an avatar as-is.
-2. **A showcase page** — directions side by side, staggered entrance, hover feedback, light and dark themes. Built for showing options to a team or a client.
-3. **A scene preview** — the logo as a character inside a real product surface (onboarding, practice card, empty state) that reacts to interaction and celebrates.
-4. **Brand color alignment** — hand it a screenshot of your site and it extracts primary / deep / accent, then maps them onto the icon layers.
 
 ## Gallery
 
@@ -85,9 +51,36 @@ Ten fictional brands, one icon each — **the same four-layer structure, differe
 
 These aren't parameter tweaks of one shape: a cloud, a coin, a seedling, a terminal, a flame, a heart, a planet, an ink drop, a music note, a loaf. Each **earns** its motion from what the character physically is — fire flickers, water squashes, a heart beats twice, a note keeps time, a planet orbits. That's the rule the vocabulary table encodes: pick the motion from the character's physics, not from what looks cute. All brands are fictional; they exist to show the system carrying across categories.
 
+## Why this exists
+
+Ask an AI for "a logo" and you usually get one of three things: a generic letterform, a gradient rounded square, or a shape that looks busy but has no idea behind it. The problem isn't that the model can't draw. It's that there's no standard to design against and no way to check the result.
+
+motion-logo breaks the process into steps an agent can actually follow and parameters it can actually verify.
+
+| Without the skill | With motion-logo |
+|---|---|
+| One option, judged purely on vibes | ≥6 **genuinely different** directions, each with a stated rationale |
+| Inconsistent radii, spacing, sizes | Fixed `viewBox`, squircle radius, and safe area — order first |
+| Motion either piled on or missing | 1 idle loop + 1 accent per icon, with hard numbers |
+| A new style every conversation | Four-layer material stack + three-tier color model — reproducible |
+| Copies the reference artwork | Hard rule: borrow structure and feel only; redraw everything |
+
+The design language is distilled from animated icon work in the vein of [@ktnr23](https://x.com/ktnr23)'s *Figma Motion Study*. **Only structure and timing are transferred** — none of the original artwork, palette, or copy ships in this repo.
+
+## What you get
+
+1. **A single SVG logo** — `viewBox="0 0 100 100"`, squircle base, four material layers, CSS animation inlined, `prefers-reduced-motion` fallback included. Works as a favicon, an app icon, or an avatar as-is.
+2. **A showcase page** — directions side by side, staggered entrance, hover feedback, light and dark themes. Built for showing options to a team or a client.
+3. **A scene preview** — the logo as a character inside a real product surface (onboarding, practice card, empty state) that reacts to interaction and celebrates.
+4. **Brand color alignment** — hand it a screenshot of your site and it extracts primary / deep / accent, then maps them onto the icon layers.
+
 ## The method
 
 One sentence: **order, four layers, three motion beats.**
+
+<p align="center">
+  <img src="./assets/readme/method.svg" width="100%" alt="Left: one icon built up in four cumulative layers — gradient base, gloss band, mascot silhouette, face. Right: the three motion beats — staggered entrance, idle loop, discrete accent">
+</p>
 
 - **Order** — multiple icons sit on an even grid with identical size, radius, and gutter. Gap ≈ 1/4–1/3 of tile width. The premium feel comes from alignment, not from how detailed any single tile is.
 - **Four layers** — each icon is stacked bottom-up in four groups, so any layer can be keyframed independently.
@@ -120,27 +113,6 @@ One sentence: **order, four layers, three motion beats.**
 | Page | staggered entrance | `opacity 0→1 + translateY 18px→0`, 0.7s `cubic-bezier(.22,1,.36,1)`, 60–120ms between cards |
 
 Full vocabulary in [`references/motion-study-system.md`](references/motion-study-system.md).
-
-## Repo layout
-
-```
-motion-logo/
-├── SKILL.md                        # Entry point: when to use, 10-step workflow, 4 hard rules
-├── references/
-│   ├── case-analysis.md            # Four-step method for reading a motion design case
-│   └── motion-study-system.md      # Composition / material stack / motion table / color model
-├── assets/
-│   ├── logo-template.svg           # Parameterized icon template ({{TOKEN}} placeholders)
-│   └── showcase-template.html      # Showcase template (staggered entrance, two themes)
-└── examples/
-    ├── knock-english/              # Full worked example: 6 directions, brand recolor, live scene
-    │   ├── showcase.html
-    │   ├── practice-preview.html
-    │   └── logos/01..06.svg
-    └── gallery/                    # Ten fictional brands, ten motion vocabularies
-        ├── showcase.html
-        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
-```
 
 ## Install
 
@@ -437,6 +409,32 @@ If you only remember a few lines, these are the ones to check against:
 - Blink uses `steps(1)` at 4–4.5s; never a looping spring (it makes people dizzy)
 - Accent color covers <5% of area
 - Every SVG includes `@media (prefers-reduced-motion: reduce){ animation: none }`
+
+## Repo layout
+
+```
+motion-logo/
+├── SKILL.md                        # Entry point: when to use, 10-step workflow, 4 hard rules
+├── references/
+│   ├── case-analysis.md            # Four-step method for reading a motion design case
+│   └── motion-study-system.md      # Composition / material stack / motion table / color model
+├── assets/
+│   ├── logo-template.svg           # Parameterized icon template ({{TOKEN}} placeholders)
+│   ├── showcase-template.html      # Showcase template (staggered entrance, two themes)
+│   └── readme/
+│       ├── hero.svg                # The title block at the top of this page
+│       ├── hero-zh.svg             # Same hero, Chinese copy
+│       ├── method.svg              # Four-layer + three-beat explainer
+│       └── method-zh.svg           # Same explainer, Chinese copy
+└── examples/
+    ├── knock-english/              # Full worked example: 6 directions, brand recolor, live scene
+    │   ├── showcase.html
+    │   ├── practice-preview.html
+    │   └── logos/01..06.svg
+    └── gallery/                    # Ten fictional brands, ten motion vocabularies
+        ├── showcase.html
+        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
+```
 
 ## FAQ
 
