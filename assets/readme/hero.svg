@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">Motion Logo Skill — an agent skill for designing animated mascot logos</title>
-  <desc id="heroDesc">Dark hero panel. Left: the project name and a one-line description, plus metadata. Right: a specimen board showing four of the ten gallery icons on a keyline panel.</desc>
+  <desc id="heroDesc">Light hero panel on warm cream. Left: the project name and a one-line description, plus metadata. Right: a specimen board showing four of the ten gallery icons on a white keyline panel.</desc>
 
   <defs>
     <linearGradient id="hgNimbus" x1="0" y1="0" x2="0" y2="1">
@@ -15,25 +15,29 @@
     <linearGradient id="hgTempo" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#EFA6DE"/><stop offset="1" stop-color="#7528AE"/>
     </linearGradient>
+    <pattern id="hGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#EFE8D8" stroke-width="1"/>
+    </pattern>
   </defs>
 
   <!-- stage -->
-  <rect width="1200" height="360" rx="26" fill="#0B0F14"/>
-  <rect x="0.5" y="0.5" width="1199" height="359" rx="25.5" fill="none" stroke="#1B2430"/>
+  <rect width="1200" height="360" rx="26" fill="#FAF7F0"/>
+  <rect width="1200" height="360" rx="26" fill="url(#hGrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="25.5" fill="none" stroke="#E6DFCF"/>
 
   <!-- title block -->
   <g id="title-block">
-    <text x="64" y="76" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" letter-spacing="3" fill="#6C8CFF">AGENT SKILL · MOTION DESIGN</text>
-    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#EDF2F8">Motion Logo <tspan fill="#6C8CFF">Skill</tspan></text>
-    <text x="64" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="22" fill="#93A1B3">An agent skill for animated mascot logos —</text>
-    <text x="64" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="22" fill="#93A1B3">SVG, motion numbers, showcase pages.</text>
-    <text x="64" y="300" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" fill="#5E6A7A">10 brands · 12 motion vocabularies · 0 deps</text>
+    <text x="64" y="76" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" letter-spacing="3" fill="#2F62E3">AGENT SKILL · MOTION DESIGN</text>
+    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#17191C">Motion Logo <tspan fill="#2F62E3">Skill</tspan></text>
+    <text x="64" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="22" fill="#5C574C">An agent skill for animated mascot logos —</text>
+    <text x="64" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="22" fill="#5C574C">SVG, motion numbers, showcase pages.</text>
+    <text x="64" y="300" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" fill="#8A8272">10 brands · 12 motion vocabularies · 0 deps</text>
   </g>
 
   <!-- specimen board: four of the ten real gallery icons -->
   <g id="specimen">
-    <rect x="712" y="52" width="424" height="256" rx="18" fill="#11161D" stroke="#212934"/>
-    <text x="744" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing="2" fill="#4F5A6A">SPECIMEN · 4 OF 10</text>
+    <rect x="712" y="52" width="424" height="256" rx="18" fill="#FFFFFF" stroke="#E8E1D1"/>
+    <text x="744" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing="2" fill="#9A917E">SPECIMEN · 4 OF 10</text>
 
     <!-- 01 nimbus -->
     <g transform="translate(744 100) scale(0.76)">
@@ -87,9 +91,9 @@
     </g>
 
     <!-- keyline annotations -->
-    <path d="M744 200 H1104" stroke="#1E2530" stroke-width="1"/>
-    <text x="744" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" fill="#7A879A">viewBox 100 · squircle rx 24</text>
-    <text x="744" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" fill="#7A879A">1 loop + 1 accent · reduced-motion</text>
-    <circle cx="1104" cy="226" r="4" fill="#7EE8C6"/>
+    <path d="M744 200 H1104" stroke="#EAE3D3" stroke-width="1"/>
+    <text x="744" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" fill="#6E6555">viewBox 100 · squircle rx 24</text>
+    <text x="744" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" fill="#6E6555">1 loop + 1 accent · reduced-motion</text>
+    <circle cx="1104" cy="226" r="4" fill="#E8A33D"/>
   </g>
 </svg>

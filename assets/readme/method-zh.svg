@@ -15,39 +15,43 @@
     <linearGradient id="ml4" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#BFDBFF"/><stop offset="1" stop-color="#4C8DF6"/>
     </linearGradient>
+    <pattern id="mGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#EFE8D8" stroke-width="1"/>
+    </pattern>
   </defs>
 
-  <rect width="1200" height="440" rx="26" fill="#0B0F14"/>
-  <rect x="0.5" y="0.5" width="1199" height="439" rx="25.5" fill="none" stroke="#1B2430"/>
+  <rect width="1200" height="440" rx="26" fill="#FAF7F0"/>
+  <rect width="1200" height="440" rx="26" fill="url(#mGrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="439" rx="25.5" fill="none" stroke="#E6DFCF"/>
 
   <g id="heading">
-    <text x="64" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#EDF2F8">四层叠加，三拍动效</text>
-    <text x="64" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="1" fill="#4F5A6A">图标都这样叠出来 · 然后只按三种节奏动</text>
+    <text x="64" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#17191C">四层叠加，三拍动效</text>
+    <text x="64" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="1" fill="#9A917E">图标都这样叠出来 · 然后只按三种节奏动</text>
   </g>
 
-  <path d="M596 140 V404" stroke="#1B2430" stroke-width="1"/>
+  <path d="M596 140 V404" stroke="#EAE3D3" stroke-width="1"/>
 
   <g id="layer-stack">
     <g transform="translate(64 140)">
       <rect width="56" height="56" rx="15" fill="url(#ml1)"/>
     </g>
-    <text x="144" y="164" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#EDF2F8">渐变底</text>
-    <text x="144" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">2 个 stop，同一色系</text>
+    <text x="144" y="164" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#17191C">渐变底</text>
+    <text x="144" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">2 个 stop，同一色系</text>
 
     <g transform="translate(64 208)">
       <rect width="56" height="56" rx="15" fill="url(#ml2)"/>
       <path d="M1 17 Q28 3 55 17 L55 14 Q28 0 1 14 Z" fill="#fff" opacity="0.26"/>
     </g>
-    <text x="144" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#EDF2F8">光泽高光</text>
-    <text x="144" y="256" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">顶部白色弧带，opacity 0.18–0.3</text>
+    <text x="144" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#17191C">光泽高光</text>
+    <text x="144" y="256" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">顶部白色弧带，opacity 0.18–0.3</text>
 
     <g transform="translate(64 276)">
       <rect width="56" height="56" rx="15" fill="url(#ml3)"/>
       <path d="M1 17 Q28 3 55 17 L55 14 Q28 0 1 14 Z" fill="#fff" opacity="0.26"/>
       <rect x="12" y="13" width="32" height="31" rx="9" fill="#FFFFFF"/>
     </g>
-    <text x="144" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#EDF2F8">吉祥物剪影</text>
-    <text x="144" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">几何图元，占瓦片 50–60%</text>
+    <text x="144" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#17191C">吉祥物剪影</text>
+    <text x="144" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">几何图元，占瓦片 50–60%</text>
 
     <g transform="translate(64 344)">
       <rect width="56" height="56" rx="15" fill="url(#ml4)"/>
@@ -59,33 +63,33 @@
       <ellipse cx="16.5" cy="32" rx="2.2" ry="1.4" fill="#FFB020" opacity="0.55"/>
       <ellipse cx="39.5" cy="32" rx="2.2" ry="1.4" fill="#FFB020" opacity="0.55"/>
     </g>
-    <text x="144" y="368" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#EDF2F8">五官表情</text>
-    <text x="144" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">对比预算全花在眼睛上</text>
+    <text x="144" y="368" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="600" fill="#17191C">五官表情</text>
+    <text x="144" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">对比预算全花在眼睛上</text>
   </g>
 
   <g id="beats">
-    <text x="632" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="1" fill="#4F5A6A">三种动效</text>
+    <text x="632" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="1" fill="#9A917E">三种动效</text>
 
-    <text x="632" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#8FB4FF">01 入场</text>
-    <text x="632" y="226" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">错峰 70ms · ease-out</text>
-    <g fill="#6C8CFF">
+    <text x="632" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#2F62E3">01 入场</text>
+    <text x="632" y="226" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">错峰 70ms · ease-out</text>
+    <g fill="#2F62E3">
       <rect x="808" y="196" width="12" height="12" rx="3"/>
       <rect x="856" y="188" width="12" height="12" rx="3"/>
       <rect x="904" y="180" width="12" height="12" rx="3"/>
       <rect x="952" y="172" width="12" height="12" rx="3"/>
       <rect x="1000" y="164" width="12" height="12" rx="3"/>
     </g>
-    <path d="M808 214 H1018" stroke="#1E2530" stroke-width="1"/>
+    <path d="M808 214 H1018" stroke="#E4DDCB" stroke-width="1"/>
 
-    <text x="632" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#8FB4FF">02 待机</text>
-    <text x="632" y="312" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">2.2–3s · 幅度 3–5%</text>
-    <path d="M808 300 Q838 282 868 300 T928 300 T988 300" stroke="#6C8CFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M808 300 H1018" stroke="#1E2530" stroke-width="1"/>
+    <text x="632" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#2F62E3">02 待机</text>
+    <text x="632" y="312" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">2.2–3s · 幅度 3–5%</text>
+    <path d="M808 300 Q838 282 868 300 T928 300 T988 300" stroke="#2F62E3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M808 300 H1018" stroke="#E4DDCB" stroke-width="1"/>
 
-    <text x="632" y="372" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#8FB4FF">03 点缀</text>
-    <text x="632" y="398" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">只用 steps()</text>
-    <path d="M808 386 H1018" stroke="#1E2530" stroke-width="1"/>
-    <path d="M868 386 V364 h26 v22" stroke="#7EE8C6" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
-    <circle cx="962" cy="386" r="4" fill="#7EE8C6"/>
+    <text x="632" y="372" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#2F62E3">03 点缀</text>
+    <text x="632" y="398" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">只用 steps()</text>
+    <path d="M808 386 H1018" stroke="#E4DDCB" stroke-width="1"/>
+    <path d="M868 386 V364 h26 v22" stroke="#E8A33D" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <circle cx="962" cy="386" r="4" fill="#E8A33D"/>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">Motion Logo Skill — 给 AI Agent 用的动效 Logo 设计技能</title>
-  <desc id="heroDesc">深色英雄图。左侧为项目名与一句话说明及元信息；右侧为规格板，展示十个画廊图标中的四个，并标注画布与动效约束。</desc>
+  <desc id="heroDesc">暖奶白底的浅色英雄图。左侧为项目名与一句话说明及元信息；右侧为白色规格板，展示十个画廊图标中的四个，并标注画布与动效约束。</desc>
 
   <defs>
     <linearGradient id="hgNimbus" x1="0" y1="0" x2="0" y2="1">
@@ -15,22 +15,26 @@
     <linearGradient id="hgTempo" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#EFA6DE"/><stop offset="1" stop-color="#7528AE"/>
     </linearGradient>
+    <pattern id="hGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#EFE8D8" stroke-width="1"/>
+    </pattern>
   </defs>
 
-  <rect width="1200" height="360" rx="26" fill="#0B0F14"/>
-  <rect x="0.5" y="0.5" width="1199" height="359" rx="25.5" fill="none" stroke="#1B2430"/>
+  <rect width="1200" height="360" rx="26" fill="#FAF7F0"/>
+  <rect width="1200" height="360" rx="26" fill="url(#hGrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="25.5" fill="none" stroke="#E6DFCF"/>
 
   <g id="title-block">
-    <text x="64" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="3" fill="#6C8CFF">AGENT SKILL · 动效设计</text>
-    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#EDF2F8">Motion Logo <tspan fill="#6C8CFF">Skill</tspan></text>
-    <text x="64" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#93A1B3">把「黑底上的发光吉祥物图标」，</text>
-    <text x="64" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#93A1B3">拆成 Agent 照着就能做的规则与数字。</text>
-    <text x="64" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#5E6A7A">10 个品牌 · 12 种动效词汇 · 零依赖</text>
+    <text x="64" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" letter-spacing="3" fill="#2F62E3">AGENT SKILL · 动效设计</text>
+    <text x="62" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#17191C">Motion Logo <tspan fill="#2F62E3">Skill</tspan></text>
+    <text x="64" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#5C574C">把「黑底上的发光吉祥物图标」，</text>
+    <text x="64" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="22" fill="#5C574C">拆成 Agent 照着就能做的规则与数字。</text>
+    <text x="64" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="18" fill="#8A8272">10 个品牌 · 12 种动效词汇 · 零依赖</text>
   </g>
 
   <g id="specimen">
-    <rect x="712" y="52" width="424" height="256" rx="18" fill="#11161D" stroke="#212934"/>
-    <text x="744" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing="2" fill="#4F5A6A">SPECIMEN · 4 / 10</text>
+    <rect x="712" y="52" width="424" height="256" rx="18" fill="#FFFFFF" stroke="#E8E1D1"/>
+    <text x="744" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing="2" fill="#9A917E">SPECIMEN · 4 / 10</text>
 
     <g transform="translate(744 100) scale(0.76)">
       <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#hgNimbus)"/>
@@ -79,9 +83,9 @@
       <path d="M39 71.5 Q42.5 74.5 46 71.5" stroke="#46205F" stroke-width="1.7" fill="none" stroke-linecap="round"/>
     </g>
 
-    <path d="M744 200 H1104" stroke="#1E2530" stroke-width="1"/>
-    <text x="744" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">画布 100 · 圆角 rx 24</text>
-    <text x="744" y="262" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#7A879A">1 个循环 + 1 个点缀 · 带动效降级</text>
-    <circle cx="1104" cy="226" r="4" fill="#7EE8C6"/>
+    <path d="M744 200 H1104" stroke="#EAE3D3" stroke-width="1"/>
+    <text x="744" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">画布 100 · 圆角 rx 24</text>
+    <text x="744" y="262" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="17" fill="#6E6555">1 个循环 + 1 个点缀 · 带动效降级</text>
+    <circle cx="1104" cy="226" r="4" fill="#E8A33D"/>
   </g>
 </svg>
