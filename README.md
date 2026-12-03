@@ -1,0 +1,435 @@
+# Motion Logo
+
+[简体中文](README.zh-CN.md) · **English**
+
+> An Agent Skill for designing **animated logos**. It takes the "grid of glossy mascot app icons on a black stage" look and turns it into reusable structural rules and motion parameters — so an agent can consistently produce original logos at that level, instead of a generic gradient blob.
+
+![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
+![Format](https://img.shields.io/badge/output-SVG%20%2B%20HTML-1B2E6E?style=flat-square)
+![Dependencies](https://img.shields.io/badge/dependencies-none-FFB020?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-2F62E3?style=flat-square)
+
+Plain Markdown plus SVG/HTML templates. No dependencies, no build step. Drop it in and any agent that can read files can use it.
+
+---
+
+## Contents
+
+- [Why this exists](#why-this-exists)
+- [What you get](#what-you-get)
+- [The method](#the-method)
+- [Repo layout](#repo-layout)
+- [Install](#install)
+- [Prompts to paste into any AI agent](#prompts-to-paste-into-any-ai-agent)
+- [Workflow](#workflow)
+- [Case study: 敲着学英语](#case-study-敲着学英语)
+- [Prompt cookbook](#prompt-cookbook)
+- [Cheat sheet](#cheat-sheet)
+- [FAQ](#faq)
+- [License](#license)
+
+---
+
+## Why this exists
+
+Ask an AI for "a logo" and you usually get one of three things: a generic letterform, a gradient rounded square, or a shape that looks busy but has no idea behind it. The problem isn't that the model can't draw. It's that there's no standard to design against and no way to check the result.
+
+motion-logo breaks the process into steps an agent can actually follow and parameters it can actually verify.
+
+| Without the skill | With motion-logo |
+|---|---|
+| One option, judged purely on vibes | ≥6 **genuinely different** directions, each with a stated rationale |
+| Inconsistent radii, spacing, sizes | Fixed `viewBox`, squircle radius, and safe area — order first |
+| Motion either piled on or missing | 1 idle loop + 1 accent per icon, with hard numbers |
+| A new style every conversation | Four-layer material stack + three-tier color model — reproducible |
+| Copies the reference artwork | Hard rule: borrow structure and feel only; redraw everything |
+
+The design language is distilled from animated icon work in the vein of [@ktnr23](https://x.com/ktnr23)'s *Figma Motion Study*. **Only structure and timing are transferred** — none of the original artwork, palette, or copy ships in this repo.
+
+## What you get
+
+1. **A single SVG logo** — `viewBox="0 0 100 100"`, squircle base, four material layers, CSS animation inlined, `prefers-reduced-motion` fallback included. Works as a favicon, an app icon, or an avatar as-is.
+2. **A showcase page** — directions side by side, staggered entrance, hover feedback, light and dark themes. Built for showing options to a team or a client.
+3. **A scene preview** — the logo as a character inside a real product surface (onboarding, practice card, empty state) that reacts to interaction and celebrates.
+4. **Brand color alignment** — hand it a screenshot of your site and it extracts primary / deep / accent, then maps them onto the icon layers.
+
+## Gallery
+
+Four fictional brands, one icon each — **the same four-layer structure, different palettes and different motion vocabulary**. Every SVG animates on its own; open one in a browser to see it breathe, float, and blink. The full staggered-entrance page is [`examples/gallery/showcase.html`](examples/gallery/showcase.html).
+
+<p>
+<img src="examples/gallery/nimbus.svg" width="84" alt="Nimbus">
+<img src="examples/gallery/ledger.svg" width="84" alt="Ledger">
+<img src="examples/gallery/sprout.svg" width="84" alt="Sprout">
+<img src="examples/gallery/byte.svg" width="84" alt="Byte">
+</p>
+
+| Brand | Concept | Palette | Motion |
+|---|---|---|---|
+| **Nimbus** | Weather that waits for you — a cloud that naps | Sky blue + sun yellow accent | `float 3s` + `blink 4.2s` |
+| **Ledger** | Expense tracking without the lecture | Amber gold + teal accent | `breathe 2.6s` + `blink 4.4s` |
+| **Sprout** | Habit tracking — a streak that's still alive | Leaf green + sun orange | `breathe 2.8s` + `sway 2.6s` |
+| **Byte** | A terminal with a face; tool-like, not cold | Slate + mint | `blink 4.5s` + `caret 1s` |
+
+These aren't parameter tweaks of one shape: a cloud, a coin, a seedling, a terminal window — each earns its own motion vocabulary (float / breathe / sway / caret). All brands are fictional; they exist to show the system carrying across categories.
+
+## The method
+
+One sentence: **order, four layers, three motion beats.**
+
+- **Order** — multiple icons sit on an even grid with identical size, radius, and gutter. Gap ≈ 1/4–1/3 of tile width. The premium feel comes from alignment, not from how detailed any single tile is.
+- **Four layers** — each icon is stacked bottom-up in four groups, so any layer can be keyframed independently.
+- **Three beats** — an ease-out staggered entrance (60–120ms apart), a 2.2–3s idle loop at 3–5% amplitude, and one spring or `steps()` accent.
+
+### The four-layer stack
+
+| Layer | Job | How |
+|---|---|---|
+| ① Gradient base | Sets the key | Two stops, same or adjacent hue; saturation and lightness consistent across a set |
+| ② Gloss highlight | Creates volume | Arced white band at the top, `opacity` 0.18–0.3 |
+| ③ Mascot silhouette | Creates recognition | Geometric primitives, 50–60% of the tile area |
+| ④ Face | Creates the soul | Eyes / mouth / blush, high contrast — **all contrast budget lives here** |
+
+### Motion parameters (excerpt)
+
+| Type | Name | Values |
+|---|---|---|
+| Idle | breathe | `scale 1→1.035`, 2.2–3s ease-in-out infinite |
+| Idle | float | `translateY 0→-3px`, 3s |
+| Idle | flicker | `scale 1.04 + rotate -2deg`, origin bottom, 2.6s |
+| Accent | blink | `scaleY 1→0.12`, 4–4.5s **steps(1)** |
+| Accent | wag | `rotate ±6deg`, origin bottom, 2.2s |
+| Page | staggered entrance | `opacity 0→1 + translateY 18px→0`, 0.7s `cubic-bezier(.22,1,.36,1)`, 60–120ms between cards |
+
+Full vocabulary in [`references/motion-study-system.md`](references/motion-study-system.md).
+
+## Repo layout
+
+```
+motion-logo/
+├── SKILL.md                        # Entry point: when to use, 9-step workflow, 4 hard rules
+├── references/
+│   ├── case-analysis.md            # Four-step method for reading a motion design case
+│   └── motion-study-system.md      # Composition / material stack / motion table / color model
+├── assets/
+│   ├── logo-template.svg           # Parameterized icon template ({{TOKEN}} placeholders)
+│   └── showcase-template.html      # Showcase template (staggered entrance, two themes)
+└── examples/
+    ├── knock-english/              # Full worked example: 6 directions, brand recolor, live scene
+    │   ├── showcase.html
+    │   ├── practice-preview.html
+    │   └── logos/01..06.svg
+    └── gallery/                    # Four fictional brands, four motion vocabularies
+        ├── showcase.html
+        └── nimbus.svg · ledger.svg · sprout.svg · byte.svg
+```
+
+## Install
+
+### Option 1 — clone (recommended)
+
+```bash
+# WorkBuddy — user level, available in every project
+git clone https://github.com/bjlida/motion-logo.git ~/.workbuddy/skills/motion-logo
+
+# Claude Code — user level
+git clone https://github.com/bjlida/motion-logo.git ~/.claude/skills/motion-logo
+
+# Current project only
+git clone https://github.com/bjlida/motion-logo.git .claude/skills/motion-logo
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy\skills\motion-logo"
+```
+
+> After cloning, confirm `SKILL.md` starts with frontmatter containing `name: motion-logo`. Most agents index their skills directory on next launch; no extra configuration needed.
+
+### Option 2 — skip installation
+
+No filesystem access? Paste the contents of `SKILL.md` and `references/motion-study-system.md` into the conversation and treat them as the working spec. See prompt **B** below.
+
+---
+
+## Prompts to paste into any AI agent
+
+Copy one of A / B / C to set the skill up. D is the everyday trigger.
+
+### A. Universal install instruction
+
+Works with any agent that can run shell commands: Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, Cline, WorkBuddy, OpenHands.
+
+```text
+I want to install an Agent Skill called motion-logo, used for designing animated
+logos and app icons.
+
+Please do the following, in order:
+1. Clone https://github.com/bjlida/motion-logo.git into a folder named
+   motion-logo inside your skills directory:
+   - WorkBuddy: ~/.workbuddy/skills/motion-logo
+   - Claude Code: ~/.claude/skills/motion-logo
+   - Anything else: wherever that agent keeps skills/rules; for project scope use
+     .claude/skills/motion-logo
+2. Read motion-logo/SKILL.md, confirm the frontmatter contains name: motion-logo,
+   and verify the 4 files under references/ and assets/ are present.
+3. Report back: the absolute install path, the file list, and the exact conditions
+   under which you will load this skill.
+4. From now on, whenever a request involves designing a logo, app icon, mascot,
+   animated icon, interpreting a motion design case, or recoloring an existing
+   logo, read SKILL.md first instead of improvising from memory.
+```
+
+### B. Agents without filesystem access (ChatGPT / Claude web / Doubao / Kimi)
+
+Inject the spec as context — for chat-only environments:
+
+```text
+Below is the complete spec for a "motion logo design" skill. Treat it as the
+default workflow for this conversation. Do not summarize it, do not restate it —
+just follow it. Every "must" in the spec is a hard constraint.
+
+--- SKILL.md begins ---
+(paste the full text of SKILL.md here)
+--- SKILL.md ends ---
+
+--- Design system begins ---
+(paste the full text of references/motion-study-system.md here)
+--- Design system ends ---
+
+Now start with this task: <your request here>
+```
+
+> Tip: if the text is too long to paste, `motion-study-system.md` alone (the parameter tables) is enough. `SKILL.md` is just the process and can be described in a sentence.
+
+### C. Project-level injection (AGENTS.md / CLAUDE.md / .cursor/rules)
+
+Make every agent in the repo follow the same bar:
+
+```markdown
+## Motion Logo skill
+
+When a task involves logos, app icons, mascots, animated icons, motion design case
+studies, or recoloring an existing logo:
+1. Read `.claude/skills/motion-logo/SKILL.md` and follow its 9-step workflow. Do not skip steps.
+2. Take design parameters from `references/motion-study-system.md`: the four-layer
+   material stack and the motion table.
+3. Hard constraints: borrow structure and feel only; never reuse the reference work's
+   artwork, brand, or copy; every SVG must include a `prefers-reduced-motion` fallback;
+   at most 2 elements may animate at once per icon.
+4. Validate the XML before delivering (parse it, or an equivalent check). Broken files
+   are not deliverables.
+```
+
+### D. Everyday trigger, once installed
+
+```text
+Use motion-logo to design 6 directions of animated icons for "<product>"
+```
+
+```text
+/motion-logo design an animated logo for a <industry> brand using the structure
+from this case study
+```
+
+---
+
+## Workflow
+
+The skill runs a fixed 9-step process. You only supply the input for step 1.
+
+| Step | What happens | What you provide |
+|---|---|---|
+| 1 | Requirements, asked once | Brand name, industry, core concept, brand colors or site screenshot, usage |
+| 2 | Case analysis (optional) | A link or screenshot of a reference |
+| 3 | Diverge into ≥6 directions | — |
+| 4 | Generate SVGs (four layers + inline motion) | — |
+| 5 | Apply the motion parameter table | — |
+| 6 | Build the showcase page | Dark stage or light brand context |
+| 7 | Align brand colors | Site screenshot |
+| 8 | Scene preview (optional) | Just ask: "make it a <scene> preview" |
+| 9 | Deliver showcase + recommended SVG | — |
+
+**The fastest way to start** — one sentence covering all five inputs, and it won't ask follow-ups:
+
+```text
+The brand is "TapEnglish", a web app for typing practice in English; the core idea is
+"type it once, learn it once". Primary #2F62E3, deep #1B2E6E, accent orange #FFB020,
+light blue-white background. Needs to work as an app icon and on the web. Give me 6
+directions.
+```
+
+---
+
+## Case study: 敲着学英语
+
+A real output from the skill. Everything is in `examples/knock-english/` if you want to open it alongside.
+
+**Input**: one paragraph of requirements, one screenshot of the website, one reference case (Figma Motion Study).
+
+**Process**: read the reference with the four-step method, extract the four-layer structure (squircle → gradient → gloss → mascot → glowing eyes) and the three-beat rhythm (staggered entrance / breathe / blink). Then diverge into 6 directions around "typing + learning English". Finally remap everything onto the three colors sampled from the site.
+
+**Six directions**:
+
+| # | Direction | Concept | Motion |
+|---|---|---|---|
+| 01 | Keycap Cat ★ | Cat ears on a keycap with the letter `a` — closest to "tap to learn" | breathe + blink |
+| 02 | Typing Parrot | "Say it out loud", warm orange | float + wing flap |
+| 03 | Ghost Cursor | The text cursor personified, playful | squash and rebound |
+| 04 | ABC Robot ★ | Metal screen face + LED eyes, tool-like | pulse + antenna wag |
+| 05 | Flame Sprout | Enthusiasm for learning | flicker |
+| 06 | Twinkle Star | The moment of mastery, good as a reward icon | twinkle |
+
+★ = chosen by the user, then rebuilt in the site palette: `#2F62E3` drives the gradient, `#1B2E6E` the facial features, and `#FFB020` appears only on blush and antenna tip (<5% of area).
+
+<p>
+<img src="examples/knock-english/logos/01-keycap-cat.svg" width="88" alt="Keycap cat">
+<img src="examples/knock-english/logos/04-robot-abcs.svg" width="88" alt="ABC robot">
+<img src="examples/knock-english/logos/02-typing-parrot.svg" width="72" alt="Typing parrot">
+<img src="examples/knock-english/logos/03-ghost-keyboard.svg" width="72" alt="Ghost cursor">
+<img src="examples/knock-english/logos/05-flame-sprout.svg" width="72" alt="Flame sprout">
+<img src="examples/knock-english/logos/06-twinkle-star.svg" width="72" alt="Twinkle star">
+</p>
+
+**Two optional steps** that made the biggest difference:
+
+- `showcase.html` — rebuilt in the site's light blue-white theme, 01/04 marked as selected, the other four demoted to alternates.
+- `practice-preview.html` — the keycap cat dropped into a real practice card: per-letter input checking (untyped grey / current letter with a blue caret / correct deep blue / wrong with an orange squiggle). Finish the sentence and the cat hops, the status flips to `NICE ✓`, Enter loads the next one. Single file, zero dependencies.
+
+The prompt that reproduces it:
+
+```text
+Use the structure and feel of the Figma Motion Study case to design an animated logo
+for "敲着学英语", an English typing-practice site. Core concept: "type it once, learn it
+once". [attach site screenshot] Match these colors.
+First give me 6 different directions, then build a showcase for the one I pick, then
+turn it into a sentence-practice scene preview.
+```
+
+---
+
+## Prompt cookbook
+
+Pick one, swap the product name.
+
+**1. From scratch, with full information**
+
+```text
+Use motion-logo to design an animated logo for "Morning Read", a meditation and
+morning-reading app. Core concept: "ten minutes a day". Primary: misty blue; deep
+neutral; warm gold accents. Give me 6 directions and explain why each character
+represents the product.
+```
+
+**2. One line only — let the agent fill the gaps**
+
+```text
+/motion-logo design a logo for "Fable", a children's story app. The motion should be
+cute but not childish. Fill in whatever is missing with your best assumption and list
+those assumptions at the end.
+```
+
+**3. Match an existing site**
+
+```text
+[attach site screenshot] This is the current look of my site. Recolor 01 and 04 to
+match, and bring the showcase over to the same theme. Keep the accent color for small
+elements only.
+```
+
+**4. Read the case first, then draw**
+
+```text
+I really like this motion piece [link/screenshot]. Start with the four-step reading:
+one-sentence summary, what makes it good, how it was built, how to reuse it. Produce a
+transferable checklist, then design one version for "<product>" from that checklist.
+Do not reuse its artwork or copy.
+```
+
+**5. Deepen the chosen direction and export**
+
+```text
+01 is the one. Please: ① refine the eyes so it reads as "focused"; ② export PNGs at
+1024/180/120/60; ③ add a favicon set including a 32px monochrome version.
+```
+
+**6. Scene preview**
+
+```text
+Turn this logo into a "focus timer" scene preview: single-file HTML, pomodoro
+countdown, the cat hops when it finishes, status text changes. Keep my site's style.
+```
+
+**7. Fix the motion (too busy)**
+
+```text
+There's too much motion now and it's tiring. Tighten it per the restraint rules in
+motion-study-system.md: one loop plus one accent per icon, amplitude under 4%,
+loop cycle stretched to 6s or more.
+```
+
+**8. Build a whole family**
+
+```text
+Using the same four-layer material and palette, make 8 functional icons: home,
+courses, review, achievements, settings, search, notifications, profile. They should
+read as one family at a glance, yet each function is instantly distinguishable.
+```
+
+**9. Redo only the showcase**
+
+```text
+Leave the logo alone. Rebuild the showcase as a dark-stage version with staggered card
+entrance, concept notes, and motion tags on each card.
+```
+
+**10. Constrain by negation (more control)**
+
+```text
+Design an animated logo, but: no gradient spheres, no lettermarks, no heavy skeuomorphism,
+no more than 2 elements animating at once, nothing borrowed from the reference. Show me
+3 sketch directions before you build anything.
+```
+
+---
+
+## Cheat sheet
+
+If you only remember a few lines, these are the ones to check against:
+
+- Canvas `viewBox="0 0 100 100"`, art inside `6..94`, squircle `rx≈24`
+- Gradients: exactly 2 stops, consistent saturation and lightness across a set
+- Gloss band `opacity 0.18–0.3`, arced, top of the tile
+- Loop amplitude 3–5%, full cycle within 6–8s
+- Entrance `cubic-bezier(.22,1,.36,1)`, 60–120ms between cards
+- Blink uses `steps(1)` at 4–4.5s; never a looping spring (it makes people dizzy)
+- Accent color covers <5% of area
+- Every SVG includes `@media (prefers-reduced-motion: reduce){ animation: none }`
+
+## FAQ
+
+**Why SVG instead of PNG?**
+Vector scales infinitely, animates, versions, and diffs. Export raster at the end if you need it — don't lock the resolution in at the start.
+
+**Does it work in Figma?**
+Yes. Drop the SVG into Figma and it arrives as editable vectors. Figma won't run the `<style>` animation, but the four-layer grouping lets you keyframe it natively in a minute.
+
+**Will the motion hurt performance?**
+Each icon runs 1–2 transform/opacity animations on the compositor. A dozen on a page is fine. The real problem is having too much motion competing for attention, not frame rate.
+
+**Won't it look like the reference work?**
+The skill hard-codes what must not transfer: brand names, copy, specific characters, and the original palette. In the case study, all 6 directions were invented for a new product, and the colors came from the user's own website.
+
+**Why force ≥6 directions?**
+With fewer, models hand you 6 parameter tweaks of one shape. Demanding that they be genuinely different is what surfaces actual conceptual difference — and picking one is a human's job anyway.
+
+## License
+
+MIT. Use it, change it, ship it commercially. Keep the notice.
+
+The design language is distilled from publicly shared motion work; only abstract structure and timing parameters are transferred. No original artwork is included.
+
+---
+
+If this saved you some icon-drawing time, a ⭐ is enough.

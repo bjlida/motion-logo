@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>敲着学英语 · 句子练习场景预览</title>
+<style>
+  :root{
+    --brand:#2F62E3;
+    --brand-deep:#1B2E6E;
+    --brand-soft:#EAF1FF;
+    --orange:#FFB020;
+    --good:#1D9E75;
+    --bad:#D85A30;
+    --page:#F5F7FF;
+    --surface:#FFFFFF;
+    --line:rgba(27,46,110,.10);
+    --txt:#1B2E6E;
+    --muted:#8A93A8;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--page);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;padding-bottom:80px;
+  }
+  .topbar{height:70px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(12px);display:flex;align-items:center}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;width:100%}
+  .mini-logo{width:38px;height:38px;border-radius:11px;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(47,98,227,.28);position:relative}
+  .mini-logo svg{width:24px;height:24px}
+  .mini-logo .st{position:absolute;top:-6px;right:-6px}
+  .brand-name{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+  .nav .active{color:var(--brand);font-weight:600}
+  .cta{background:var(--brand);color:#fff;border-radius:10px;padding:9px 18px;font-weight:600;box-shadow:0 8px 18px rgba(47,98,227,.25)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  .hero{display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;padding:64px 0 52px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand);font-weight:600;margin-bottom:22px}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .hero h1{font-size:52px;line-height:1.22;font-weight:800;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .lead{font-size:16px;font-weight:600;margin-top:22px}
+  .hero .desc{color:#5C6780;font-size:14px;margin-top:8px}
+  .hero-actions{display:flex;align-items:center;gap:22px;margin-top:30px}
+  .btn-main{background:var(--brand);color:#fff;border:none;border-radius:12px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(47,98,227,.28);display:inline-flex;align-items:center;gap:12px;transition:transform .2s,box-shadow .2s}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(47,98,227,.34)}
+  .btn-link{color:var(--brand-deep);font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+  .practice{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 26px 60px rgba(27,46,110,.10);overflow:hidden;position:relative;
+  }
+  .practice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+  .p-head{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line)}
+  .live{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+  .live .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(47,98,227,.12);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,98,227,0)}}
+  .p-count{font-size:12px;color:var(--muted)}
+  .p-count b{color:var(--brand-deep);font-family:var(--mono);font-weight:600}
+  .p-body{padding:28px}
+  .p-label{display:flex;align-items:center;justify-content:space-between}
+  .p-label .zh{font-size:15px;font-weight:600}
+  .reset{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:transform .3s,color .2s,border-color .2s}
+  .reset:hover{color:var(--brand);border-color:var(--brand);transform:rotate(-40deg)}
+
+  .sentence{font-family:var(--mono);font-size:29px;line-height:1.65;margin-top:22px;min-height:100px;letter-spacing:.01em}
+  .sentence .ch{position:relative;transition:color .15s,opacity .15s;color:#C4CCDD}
+  .sentence .ch.done{color:var(--brand-deep)}
+  .sentence .ch.cur{color:var(--brand)}
+  .sentence .ch.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);border-radius:2px;animation:caret 1s steps(1) infinite}
+  .sentence .ch.err{color:var(--bad);text-decoration:underline wavy var(--bad)}
+  .sentence .ch.space{white-space:pre}
+  @keyframes caret{50%{opacity:0}}
+
+  .hint{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:18px;flex-wrap:wrap}
+  .hint .word{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:5px 12px;font-weight:700;font-size:13px}
+  .hint .mean{font-size:13px;color:#5C6780}
+
+  .inputrow{margin-top:20px;display:flex;align-items:center;gap:12px;background:#F7F9FF;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;transition:border-color .2s,box-shadow .2s}
+  .inputrow.focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(47,98,227,.10)}
+  .inputrow.ok{border-color:var(--good);box-shadow:0 0 0 4px rgba(29,158,117,.10)}
+  .kbd{width:22px;height:22px;border:1px solid var(--line);border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .kbd svg{width:13px;height:13px;stroke:var(--muted)}
+  #typing{flex:1;border:none;background:transparent;outline:none;font-family:var(--mono);font-size:15px;color:var(--brand-deep);min-width:0}
+  #typing::placeholder{color:#AEB6C8}
+  .enter-hint{font-family:var(--mono);font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
+
+  .p-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .p-foot .state{font-family:var(--mono);color:var(--brand);font-weight:700;letter-spacing:.06em}
+  .p-foot .state.good{color:var(--good)}
+
+  .mascot-rail{display:flex;align-items:center;gap:12px;padding:0 28px 24px}
+  .mascot-rail .m{width:52px;height:52px;flex:none}
+  .mascot-rail .m.celebrate{animation:jump .6s cubic-bezier(.22,1,.36,1)}
+  @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px) rotate(-6deg)}70%{transform:translateY(0) rotate(3deg)}}
+  .mascot-rail .say{font-size:12px;color:var(--muted)}
+  .mascot-rail .say b{color:var(--brand-deep)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .step{display:flex;align-items:baseline;gap:12px;padding:0 24px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:none}
+  .step .n{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:700}
+  .step .t{font-size:14px;font-weight:700}
+  .step .d{font-size:12px;color:var(--muted);margin-left:4px}
+
+  .gallery{display:flex;gap:20px;justify-content:center;padding:48px 0 20px;flex-wrap:wrap}
+  .gallery .g{width:120px;text-align:center}
+  .gallery .g img{width:96px;height:96px;border-radius:22px}
+  .gallery .g .c{font-size:12px;color:var(--muted);margin-top:8px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px}.hero h1{font-size:38px}.nav{display:none}.steps{grid-template-columns:1fr;gap:16px}.step{border-right:none;border-bottom:1px solid var(--line);padding-bottom:14px}.sentence{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="mini-logo">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="20" width="60" height="60" rx="16" fill="#fff"/><rect x="36" y="34" width="28" height="28" rx="7" fill="#2F62E3"/><circle cx="44" cy="45" r="2.6" fill="#fff"/><circle cx="56" cy="45" r="2.6" fill="#fff"/><path d="M45 53 Q50 57 55 53" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg class="st" viewBox="0 0 100 100" width="14" height="14" aria-hidden="true"><path d="M50 8 L57 43 L92 50 L57 57 L50 92 L43 57 L8 50 L43 43 Z" fill="#FFB020"/></svg>
+  </div>
+  <span class="brand-name">敲着学英语</span>
+  <nav class="nav"><span class="active">首页</span><span>怎么玩</span><span>学什么</span><span>学习指南</span><span>帮助中心</span><span class="cta">免费体验 ↗</span></nav>
+</div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">在句子里学英语，在挑战中练表达</span>
+      <h1>让英语，<br><em>一句句玩起来。</em></h1>
+      <p class="lead">把英语练习，变成一个个小挑战。</p>
+      <p class="desc">从一句完整的表达开始，听、拼、敲，再试着自己想起。</p>
+      <div class="hero-actions">
+        <button class="btn-main" id="jumpBtn">试试这一句 <span>→</span></button>
+        <a class="btn-link" href="#">看看怎么玩 ↗</a>
+      </div>
+    </div>
+
+    <div class="practice">
+      <div class="p-head">
+        <span class="live"><span class="dot"></span>LIVE PRACTICE</span>
+        <span class="p-count">句子练习&nbsp;&nbsp;<b id="count">01 / 03</b></span>
+      </div>
+      <div class="p-body">
+        <div class="p-label">
+          <span class="zh" id="zh">每天进步一点点。</span>
+          <button class="reset" id="reset" title="重置">↺</button>
+        </div>
+        <div class="sentence" id="sentence" aria-live="polite"></div>
+        <div class="hint"><span class="word" id="word">a little</span><span class="mean" id="mean">一点点 · 表示程度或数量</span></div>
+        <div class="inputrow" id="inputrow">
+          <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 16h6"/></svg></span>
+          <input id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="点这里，敲下你的第一个字母">
+          <span class="enter-hint">Enter 下一句</span>
+        </div>
+      </div>
+      <div class="mascot-rail">
+        <div class="m" id="mascot">
+          <svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="mbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB4FF"/><stop offset="1" stop-color="#2F62E3"/></linearGradient><linearGradient id="mkey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EAF1FF"/></linearGradient></defs><style>.ey{transform-box:fill-box;transform-origin:center;animation:bl 4.4s steps(1) infinite}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}</style><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#mbg)"/><path d="M31 36 L30 20 L45 31 Z" fill="#1B2E6E"/><path d="M69 36 L70 20 L55 31 Z" fill="#1B2E6E"/><rect x="26" y="30" width="48" height="48" rx="13" fill="url(#mkey)"/><rect x="26" y="72" width="48" height="6" rx="3" fill="#B9CDF2"/><ellipse cx="40" cy="48" rx="4.6" ry="6.4" class="ey" fill="#1B2E6E"/><ellipse cx="60" cy="48" rx="4.6" ry="6.4" class="ey" fill="#1B2E6E"/><circle cx="41.4" cy="46" r="1.5" fill="#fff"/><circle cx="61.4" cy="46" r="1.5" fill="#fff"/><path d="M46 56 Q50 60 54 56" stroke="#1B2E6E" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <span class="say" id="say">跟着句子输入，按自己的节奏来。</span>
+      </div>
+      <div class="p-foot"><span>跟着句子输入，按自己的节奏来。</span><span class="state" id="state">READY_</span></div>
+    </div>
+  </section>
+
+  <div class="steps">
+    <div class="step"><span class="n">01</span><span class="t">一句小目标</span><span class="d">知道这次要练什么</span></div>
+    <div class="step"><span class="n">02</span><span class="t">动手去完成</span><span class="d">听、拼、输入与回忆</span></div>
+    <div class="step"><span class="n">03</span><span class="t">反馈接着来</span><span class="d">看见差异，再试一次</span></div>
+  </div>
+
+  <div class="gallery">
+    <div class="g"><img src="logos/01-keycap-cat.svg" alt="键帽猫"><div class="c">01 · 键帽猫（已选）</div></div>
+    <div class="g"><img src="logos/04-robot-abcs.svg" alt="机器人"><div class="c">04 · 机器人（已选）</div></div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+  {en:"Make a little progress every day.",zh:"每天进步一点点。",word:"a little",mean:"一点点 · 表示程度或数量"},
+  {en:"Every word is a small win.",zh:"每个词都是一次小胜利。",word:"small win",mean:"小胜利 · 小小的成就感"},
+  {en:"Type it, say it, make it yours.",zh:"敲出来，说出来，变成你的。",word:"make it yours",mean:"为我所用 · 把表达内化"}
+];
+let idx=0, typed="", done=false;
+const $=id=>document.getElementById(id);
+const sentence=$('sentence'),input=$('typing'),row=$('inputrow'),state=$('state'),mascot=$('mascot'),say=$('say');
+
+function render(){
+  const target=DATA[idx].en;
+  sentence.innerHTML="";
+  for(let i=0;i<target.length;i++){
+    const c=target[i];
+    const span=document.createElement('span');
+    span.className='ch'+(c===' '?' space':'');
+    span.textContent=c;
+    if(i<typed.length){
+      if(typed[i].toLowerCase()===c.toLowerCase()) span.classList.add('done');
+      else span.classList.add('err');
+    }else if(i===typed.length&&!done){
+      span.classList.add('cur');
+    }
+    sentence.appendChild(span);
+  }
+}
+function load(i){
+  idx=i;typed="";done=false;
+  $('count').textContent=String(idx+1).padStart(2,'0')+' / 03';
+  $('zh').textContent=DATA[idx].zh;
+  $('word').textContent=DATA[idx].word;
+  $('mean').textContent=DATA[idx].mean;
+  input.value="";input.placeholder="点这里，敲下你的第一个字母";
+  row.classList.remove('ok');state.textContent="READY_";state.classList.remove('good');
+  say.textContent="跟着句子输入，按自己的节奏来。";
+  render();
+}
+function celebrate(){
+  done=true;
+  row.classList.add('ok');
+  state.textContent="NICE ✓";state.classList.add('good');
+  say.innerHTML="敲得漂亮！<b>按 Enter 进入下一句</b>";
+  mascot.classList.remove('celebrate');void mascot.offsetWidth;mascot.classList.add('celebrate');
+  input.placeholder="完成 · 按 Enter 下一句";
+}
+input.addEventListener('input',()=>{
+  if(done)return;
+  const target=DATA[idx].en;
+  typed=input.value.slice(0,target.length);
+  if(typed.length>0) input.value=typed;
+  render();
+  if(typed.length===target.length){
+    const ok=[...target].every((c,i)=>c.toLowerCase()===(typed[i]||'').toLowerCase());
+    ok?celebrate():(say.textContent="有一点点偏差，退格改改看～");
+  }
+});
+input.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    e.preventDefault();
+    load((idx+1)%DATA.length);
+    input.focus();
+  }
+});
+row.addEventListener('click',()=>input.focus());
+input.addEventListener('focus',()=>row.classList.add('focus'));
+input.addEventListener('blur',()=>row.classList.remove('focus'));
+$('reset').addEventListener('click',()=>{load(idx);input.focus()});
+$('jumpBtn').addEventListener('click',()=>{load(idx);input.focus();input.scrollIntoView({behavior:'smooth',block:'center'})});
+load(0);
+</script>
+</body>
+</html>

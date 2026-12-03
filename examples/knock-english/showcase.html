@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>敲着学英语 · Logo 方案 / Motion Study</title>
+<style>
+  :root{
+    --brand:#2F62E3;
+    --brand-deep:#1B2E6E;
+    --orange:#FFB020;
+    --page:#F5F7FF;
+    --surface:#FFFFFF;
+    --line:rgba(27,46,110,.10);
+    --txt:#1B2E6E;
+    --muted:#8A93A8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--page);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 96px;
+    line-height:1.6;
+  }
+  .topbar{
+    height:70px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);
+    backdrop-filter:blur(12px);display:flex;align-items:center;
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:12px;width:100%}
+  .mini-logo{width:38px;height:38px;border-radius:11px;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(47,98,227,.28)}
+  .mini-logo svg{width:24px;height:24px}
+  .mini-logo .st{position:absolute;transform:translate(13px,-13px)}
+  .brand-name{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+  .nav .active{color:var(--brand);font-weight:600}
+  .cta{background:var(--brand);color:#fff;border-radius:10px;padding:9px 18px;font-weight:600;box-shadow:0 8px 18px rgba(47,98,227,.25)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  header{padding:56px 0 8px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand);background:rgba(47,98,227,.08);border-radius:100px;
+    padding:6px 14px;margin-bottom:18px;font-weight:600;
+  }
+  h1{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  h1 em{font-style:normal;color:var(--brand)}
+  .sub{color:#5C6780;font-size:15px;margin-top:14px;max-width:680px}
+  .sub b{color:var(--brand-deep);font-weight:600}
+  .starrow{display:inline-block;color:var(--orange);margin:0 2px}
+  .section{display:flex;align-items:center;gap:10px;margin:44px 0 18px}
+  .section h2{font-size:17px;font-weight:700}
+  .section .pill{font-size:12px;color:var(--brand);background:rgba(47,98,227,.08);border-radius:100px;padding:3px 12px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px;
+    opacity:0;transform:translateY(18px);
+    animation:enter .7s cubic-bezier(.22,1,.36,1) forwards;
+    transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+    box-shadow:0 10px 30px rgba(27,46,110,.05);
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(27,46,110,.10);border-color:rgba(47,98,227,.28)}
+  .card.pick{border:1.5px solid var(--brand);box-shadow:0 14px 36px rgba(47,98,227,.14)}
+  .card:nth-child(1){animation-delay:.05s}
+  .card:nth-child(2){animation-delay:.13s}
+  .card:nth-child(3){animation-delay:.21s}
+  .card:nth-child(4){animation-delay:.05s}
+  .card:nth-child(5){animation-delay:.13s}
+  .card:nth-child(6){animation-delay:.21s}
+  @keyframes enter{to{opacity:1;transform:translateY(0)}}
+  .stage{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    border-radius:14px;margin-bottom:20px;
+    background:radial-gradient(circle at 50% 40%, #EFF4FF 0%, #E3EBFB 72%);
+  }
+  .stage img{width:74%;height:74%;filter:drop-shadow(0 14px 22px rgba(27,46,110,.16))}
+  .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .pick-badge{float:right;font-size:11px;color:#fff;background:var(--brand);border-radius:100px;padding:3px 10px;font-weight:600}
+  .name{font-size:19px;font-weight:700;margin:6px 0 8px;clear:both}
+  .desc{font-size:13px;color:#5C6780}
+  .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11px;color:#5C6780;background:rgba(27,46,110,.045);border-radius:100px;padding:4px 10px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font-size:13px}
+  footer b{color:var(--brand-deep);font-weight:600}
+  @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}.nav{display:none}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}body{padding-bottom:64px}.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="mini-logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="20" width="60" height="60" rx="16" fill="#fff"/><rect x="36" y="34" width="28" height="28" rx="7" fill="#2F62E3"/><circle cx="44" cy="45" r="2.6" fill="#fff"/><circle cx="56" cy="45" r="2.6" fill="#fff"/><path d="M45 53 Q50 57 55 53" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="st" viewBox="0 0 100 100" width="14" height="14" aria-hidden="true"><path d="M50 8 L57 43 L92 50 L57 57 L50 92 L43 57 L8 50 L43 43 Z" fill="#FFB020"/></svg>
+    </div>
+    <span class="brand-name">敲着学英语</span>
+    <nav class="nav"><span class="active">首页</span><span>怎么玩</span><span>学什么</span><span>学习指南</span><span>帮助中心</span><span class="cta">免费体验 ↗</span></nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <span class="kicker">Motion Study · 吉祥物图标方案</span>
+    <h1>敲着学英语 <em>Logo 方向</em></h1>
+    <p class="sub">配色已对齐网站：<b>亮蓝主色 + 深蓝 + 白底 + 橙色点缀</b> <span class="starrow">✦</span> 结构借鉴 Figma Motion Study——squircle、渐变底、光泽高光、吉祥物剪影、发光五官；错峰入场 + 呼吸循环。概念与图形全部原创。</p>
+  </header>
+
+  <div class="section"><h2>已选方向</h2><span class="pill">01 + 04 · 蓝色系</span></div>
+  <main class="grid">
+    <article class="card pick">
+      <div class="stage"><img src="logos/01-keycap-cat.svg" alt="键帽猫"></div>
+      <span class="pick-badge">已选</span>
+      <span class="tag">01 · 推荐</span>
+      <div class="name">键帽猫 Keycap Cat</div>
+      <p class="desc">猫耳键帽化作“正在敲下的按键”，a 字母点题英语。最贴合“敲着学”，识别度最高。</p>
+      <div class="meta"><span class="chip">品牌蓝渐变</span><span class="chip">呼吸+眨眼</span></div>
+    </article>
+
+    <article class="card pick">
+      <div class="stage"><img src="logos/04-robot-abcs.svg" alt="ABC 机器人"></div>
+      <span class="pick-badge">已选</span>
+      <span class="tag">04</span>
+      <div class="name">ABC 机器人 Robot</div>
+      <p class="desc">金属屏脸机器人，LED 眼 + ABC 字幕，强调“工具感/系统感”，理性可靠。</p>
+      <div class="meta"><span class="chip">蓝白+橙天线</span><span class="chip">天线摆动+呼吸灯</span></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><img src="logos/02-typing-parrot.svg" alt="打字鹦鹉"></div>
+      <span class="tag">备选</span>
+      <div class="name">打字鹦鹉 Typing Parrot</div>
+      <p class="desc">鹦鹉象征“开口说”，翅膀轻拍、身体浮动，传达轻快、会表达的英语学习感。</p>
+      <div class="meta"><span class="chip">暖橙</span><span class="chip">浮动+振翅</span></div>
+    </article>
+  </main>
+
+  <div class="section"><h2>其他备选</h2><span class="pill">原配色保留</span></div>
+  <main class="grid">
+    <article class="card">
+      <div class="stage"><img src="logos/03-ghost-keyboard.svg" alt="萌鬼光标"></div>
+      <span class="tag">03</span>
+      <div class="name">萌鬼光标 Cursor Ghost</div>
+      <p class="desc">软萌小鬼配闪烁光标，直接把“输入”人格化；挤压回弹的手感最俏皮。</p>
+      <div class="meta"><span class="chip">粉紫</span><span class="chip">挤压+闪标</span></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><img src="logos/05-flame-sprout.svg" alt="火苗精灵"></div>
+      <span class="tag">05</span>
+      <div class="name">火苗精灵 Flame</div>
+      <p class="desc">小火苗代表学习热情，轻微摇曳的火光带来“越学越旺”的正向情绪。</p>
+      <div class="meta"><span class="chip">珊瑚红</span><span class="chip">摇曳</span></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><img src="logos/06-twinkle-star.svg" alt="星星精灵"></div>
+      <span class="tag">06</span>
+      <div class="name">星星精灵 Twinkle</div>
+      <p class="desc">星星对应“掌握/高光时刻”，缩放闪烁的节奏适合做成就与 reward 图标。</p>
+      <div class="meta"><span class="chip">蓝紫</span><span class="chip">闪烁</span></div>
+    </article>
+  </main>
+
+  <footer>
+    配色已对齐 <b>敲着学英语</b> 官网视觉（亮蓝 #2F62E3 / 深蓝 #1B2E6E / 橙 #FFB020）。结构借鉴自 <b>@ktnr23 · Figma Motion Study</b>，<b>图形、概念与文案均为原创</b>。所有 SVG 内置 <b>prefers-reduced-motion</b> 降级，可直接用于 App 图标与网页。
+  </footer>
+</div>
+</body>
+</html>

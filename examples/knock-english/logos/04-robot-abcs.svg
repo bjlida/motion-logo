@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C7FF"/>
+      <stop offset="1" stop-color="#4C7BF0"/>
+    </linearGradient>
+    <linearGradient id="screen4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2E6E"/>
+      <stop offset="1" stop-color="#0F1C47"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .ant4{transform-box:fill-box;transform-origin:center bottom;animation:wag 2.2s ease-in-out infinite}
+    .led4{animation:ledPulse 2.2s ease-in-out infinite}
+    @keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+    @keyframes ledPulse{0%,100%{opacity:1}50%{opacity:0.55}}
+    @media (prefers-reduced-motion:reduce){.ant4,.led4{animation:none}}
+  </style>
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#bg4)"/>
+  <path d="M10 30 Q50 8 90 30 L90 26 Q50 4 10 26 Z" fill="#fff" opacity="0.3"/>
+  <rect class="ant4" x="48" y="16" width="4" height="12" rx="2" fill="#1B2E6E"/>
+  <circle cx="50" cy="16" r="3.5" fill="#FFB020"/>
+  <rect x="22" y="30" width="56" height="46" rx="11" fill="url(#screen4)"/>
+  <rect x="22" y="30" width="56" height="46" rx="11" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="1"/>
+  <g class="led4" fill="#8FC5FF">
+    <rect x="34" y="50" width="12" height="5" rx="2.5"/>
+    <rect x="54" y="50" width="12" height="5" rx="2.5"/>
+    <path d="M42 58 Q50 64 58 58" stroke="#8FC5FF" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="71" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#A9C7FF" text-anchor="middle" letter-spacing="1">ABC</text>
+</svg>

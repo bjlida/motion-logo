@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD36B"/>
+      <stop offset="1" stop-color="#F2762E"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mascot2{transform-box:fill-box;transform-origin:center;animation:floaty 3s ease-in-out infinite}
+    .wing{transform-box:fill-box;transform-origin:right center;animation:flap 3s ease-in-out infinite}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+    @media (prefers-reduced-motion:reduce){.mascot2,.wing{animation:none}}
+  </style>
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#bg2)"/>
+  <path d="M10 30 Q50 8 90 30 L90 26 Q50 4 10 26 Z" fill="#fff" opacity="0.2"/>
+  <g class="mascot2">
+    <path d="M30 74 Q26 50 50 46 Q74 50 70 74 Z" fill="#FFF6E4"/>
+    <path d="M50 46 Q58 30 70 34 Q66 44 50 46 Z" fill="#F7E2B8"/>
+    <circle cx="41" cy="57" r="4.2" fill="#33251A"/>
+    <circle cx="59" cy="57" r="4.2" fill="#33251A"/>
+    <circle cx="42.4" cy="55.6" r="1.4" fill="#fff"/>
+    <circle cx="60.4" cy="55.6" r="1.4" fill="#fff"/>
+    <path d="M46 65 L54 65 L50 70 Z" fill="#F2762E"/>
+    <g class="wing"><path d="M30 62 Q20 60 22 70 Q28 70 32 68 Z" fill="#F7E2B8"/></g>
+    <rect x="35" y="76" width="30" height="5" rx="2.5" fill="#33251A" opacity="0.25"/>
+  </g>
+</svg>

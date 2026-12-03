@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8AA8"/>
+      <stop offset="1" stop-color="#E63452"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .fl5{transform-box:fill-box;transform-origin:center bottom;animation:flicker 2.6s ease-in-out infinite}
+    @keyframes flicker{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.04) rotate(-2deg)}}
+    @media (prefers-reduced-motion:reduce){.fl5{animation:none}}
+  </style>
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#bg5)"/>
+  <path d="M10 30 Q50 8 90 30 L90 26 Q50 4 10 26 Z" fill="#fff" opacity="0.2"/>
+  <g class="fl5">
+    <path d="M50 24 Q60 38 64 48 Q70 62 58 70 Q50 76 42 70 Q30 62 36 48 Q40 38 50 24 Z" fill="#FFF1F4"/>
+    <path d="M50 44 Q56 52 56 60 Q56 68 50 68 Q44 68 44 60 Q44 52 50 44 Z" fill="#FFD2DC"/>
+    <ellipse cx="44" cy="55" rx="3.4" ry="4.6" fill="#C21F3E"/>
+    <ellipse cx="56" cy="55" rx="3.4" ry="4.6" fill="#C21F3E"/>
+    <circle cx="45" cy="53.4" r="1.2" fill="#fff"/>
+    <circle cx="57" cy="53.4" r="1.2" fill="#fff"/>
+    <path d="M47 62 Q50 65 53 62" stroke="#C21F3E" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

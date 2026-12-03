@@ -1,0 +1,412 @@
+# Motion Logo
+
+**简体中文** · [English](README.md)
+
+> 一个给 AI Agent 用的「动效 Logo」设计技能。把"黑色舞台上排开的 glossy 吉祥物图标"这类高质感作品，拆成可复用的结构参数与动效手感，让 Agent 每次都能稳定产出同水准的**原创**动效 Logo。
+
+![Agent Skill](https://img.shields.io/badge/Agent%20Skill-motion--logo-2F62E3?style=flat-square)
+![Format](https://img.shields.io/badge/output-SVG%20%2B%20HTML-1B2E6E?style=flat-square)
+![Dependencies](https://img.shields.io/badge/dependencies-none-FFB020?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-2F62E3?style=flat-square)
+
+纯 Markdown + SVG/HTML 模板，零依赖、无需构建。装载即用，跨 Agent 通用。
+
+---
+
+## 目录
+
+- [它解决什么问题](#它解决什么问题)
+- [你能得到什么](#你能得到什么)
+- [核心方法](#核心方法)
+- [仓库结构](#仓库结构)
+- [安装](#安装)
+- [发给各大 AI Agent 的代码](#发给各大-ai-agent-的代码)
+- [使用流程](#使用流程)
+- [案例：敲着学英语](#案例敲着学英语)
+- [提示词案例](#提示词案例)
+- [设计参数速查](#设计参数速查)
+- [FAQ](#faq)
+- [License](#license)
+
+---
+
+## 它解决什么问题
+
+直接对 AI 说"帮我设计个 logo"，结果通常是三种：一个通用的字母组合、一个渐变圆角方块、或者一段看起来很忙但站不住的图形。**问题不在模型不会画，而在没有可执行的评判标准。**
+
+motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数：
+
+| 没有技能 | 有 motion-logo |
+|---|---|
+| 一次只给 1 个方案，好坏全凭感觉 | 强制发散 ≥6 个**彼此不同**的方向，并说明推荐理由 |
+| 图形随意，圆角/间距/尺寸各不一样 | 统一 `viewBox`、squircle `rx`、居中区域，秩序先立住 |
+| 动效堆砌，或干脆没有 | 每图标 1 个待机循环 + 1 个弹性点缀，参数写死 |
+| 换一次对话就换一个风格 | 四层材质栈 + 三档配色模型，风格可复现 |
+| 抄参考作品的图形和文案 | 硬性规则：只借结构与手感，图形/品牌/文案全部重写 |
+
+设计语言提炼自 [@ktnr23](https://x.com/ktnr23) 的 *Figma Motion Study* 一类的动效图标作品，但**只迁移结构与手感**——本文档不包含原作品的任何图形、配色或文案。
+
+## 你能得到什么
+
+1. **单个 SVG Logo** — `viewBox="0 0 100 100"`，squircle 底，四层材质，CSS 动效内嵌，自带 `prefers-reduced-motion` 降级。可直接当 favicon、App 图标、头像。
+2. **展示页** — 多方向并排对比，错峰入场 + hover 反馈，明暗双主题。适合给团队/客户看方案。
+3. **场景预览** — 把 Logo 当角色放进真实产品界面（启动页、练习卡、空状态），响应交互并庆祝。
+4. **品牌色对齐** — 给一张官网截图，自动提取「主色/深色/点缀色」三档并映射到图标各层。
+
+## 示例画廊
+
+四个虚构品牌，各一个图标——**同一套四层结构，不同的配色与动效词汇**。所有 SVG 内嵌动效，拖进浏览器就能看到呼吸、浮动、眨眼。打开 [`examples/gallery/showcase.html`](examples/gallery/showcase.html) 可看带错峰入场的完整展示页。
+
+<p>
+<img src="examples/gallery/nimbus.svg" width="84" alt="Nimbus">
+<img src="examples/gallery/ledger.svg" width="84" alt="Ledger">
+<img src="examples/gallery/sprout.svg" width="84" alt="Sprout">
+<img src="examples/gallery/byte.svg" width="84" alt="Byte">
+</p>
+
+| 品牌 | 概念 | 配色 | 动效词汇 |
+|---|---|---|---|
+| **Nimbus** | 等你抬头的天气，一朵会打盹的云 | 天蓝渐变 + 日光黄点缀 | `float 3s` + `blink 4.2s` |
+| **Ledger** | 不唠叨的记账，硬币就是主角 | 琥珀金 + 青绿点缀 | `breathe 2.6s` + `blink 4.4s` |
+| **Sprout** | 习惯打卡，一株还活着的绿 | 叶绿 + 阳光橙 | `breathe 2.8s` + `sway 2.6s` |
+| **Byte** | 有表情的终端，工具感但不冰冷 | 石板灰 + 薄荷绿 | `blink 4.5s` + `caret 1s` |
+
+四个方向不是同一图形的参数微调：云、硬币、嫩芽、终端窗口，各自的动效词汇也不同（浮动 / 呼吸 / 摇曳 / 光标闪烁）。品牌均为虚构，用于演示这套系统跨品类的复用能力。
+
+## 核心方法
+
+一句话：**秩序框架 + 四层材质栈 + 三段动效**。
+
+- **秩序框架**：多图标用等距网格，同尺寸、同圆角、同间距；间距 ≈ 单元宽度 1/4～1/3。高级感来自"整齐"，不来自单个图形多复杂。
+- **四层材质栈**：每个图标自底向上分四层，每层独立分组，方便单独打关键帧。
+- **三段动效**：ease-out 错峰入场（60–120ms）+ 2.2–3s 轻循环（幅度 3–5%）+ 一个 spring/steps 弹性点缀。
+
+### 四层材质栈
+
+| 层 | 作用 | 实现要点 |
+|---|---|---|
+| ① 渐变底色 | 定调 | 2 档同色系或相邻色系渐变；同组图标饱和度/明度一致 |
+| ② 光泽高光 | 造体积 | 顶部弧形白带，`opacity` 0.18–0.3 |
+| ③ 吉祥物剪影 | 识别 | 几何图元为主，占中心 50–60% 面积 |
+| ④ 五官表情 | 灵魂 | 眼/嘴/腮红，高对比；**对比预算全花在这里** |
+
+### 动效硬参数（节选）
+
+| 类型 | 名称 | 参数 |
+|---|---|---|
+| 待机 | breathe 呼吸 | `scale 1→1.035`，2.2–3s ease-in-out infinite |
+| 待机 | float 浮动 | `translateY 0→-3px`，3s |
+| 待机 | flicker 摇曳 | `scale 1.04 + rotate -2deg`，origin bottom，2.6s |
+| 点缀 | blink 眨眼 | `scaleY 1→0.12`，4–4.5s **steps(1)** |
+| 点缀 | wag 摆动 | `rotate ±6deg`，origin bottom，2.2s |
+| 页面 | 错峰入场 | `opacity 0→1 + translateY 18px→0`，0.7s `cubic-bezier(.22,1,.36,1)`，卡片延迟 60–120ms |
+
+完整词汇表见 [`references/motion-study-system.md`](references/motion-study-system.md)。
+
+## 仓库结构
+
+```
+motion-logo/
+├── SKILL.md                        # 主入口：何时使用 + 9 步工作流 + 4 条硬性规则
+├── references/
+│   ├── case-analysis.md            # 动效设计案例四步解读法（含 X/Twitter 抓取技巧）
+│   └── motion-study-system.md      # 设计语言：构图/材质栈/动效词汇表/配色模型
+├── assets/
+│   ├── logo-template.svg           # 参数化单图标模板（{{TOKEN}} 占位）
+│   └── showcase-template.html      # 展示页模板（错峰入场，双主题）
+└── examples/
+    ├── knock-english/              # 完整实拍案例：6 方向 + 官网配色 + 交互场景
+    │   ├── showcase.html
+    │   ├── practice-preview.html
+    │   └── logos/01..06.svg
+    └── gallery/                    # 4 个虚构品牌，4 套动效词汇
+        ├── showcase.html
+        └── nimbus.svg · ledger.svg · sprout.svg · byte.svg
+```
+
+## 安装
+
+### 方式一：命令行克隆（推荐）
+
+```bash
+# WorkBuddy —— 用户级，所有项目可用
+git clone https://github.com/bjlida/motion-logo.git ~/.workbuddy/skills/motion-logo
+
+# Claude Code —— 用户级
+git clone https://github.com/bjlida/motion-logo.git ~/.claude/skills/motion-logo
+
+# 仅当前项目生效
+git clone https://github.com/bjlida/motion-logo.git .claude/skills/motion-logo
+```
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy\skills\motion-logo"
+```
+
+> 装完确认 `SKILL.md` 首行 frontmatter 里有 `name: motion-logo`。多数 Agent 会在下次启动时自动索引技能目录，无需重启进程以外的额外配置。
+
+### 方式二：不需要安装
+
+不想动目录也行：直接把 `SKILL.md` + `references/motion-study-system.md` 的全文粘进对话，Agent 会把它当成当前会话的工作流。见下一节「方案 B」。
+
+---
+
+## 发给各大 AI Agent 的代码
+
+下面四段是**直接复制粘贴**的。A/B/C 选一个，D 是日常触发。
+
+### A. 通用安装指令
+
+适用于任何能执行 shell 的 Agent：Claude Code、Codex CLI、Gemini CLI、Cursor、Windsurf、Cline、WorkBuddy、OpenHands……
+
+```text
+我要安装一个 Agent Skill，名叫 motion-logo，用于设计动效 Logo / App 图标。
+
+请按顺序执行：
+1. 把 https://github.com/bjlida/motion-logo.git 克隆到你的 skills 目录下的 motion-logo/：
+   - WorkBuddy: ~/.workbuddy/skills/motion-logo
+   - Claude Code: ~/.claude/skills/motion-logo
+   - 其他 Agent：放到它约定的 skills / rules 目录，项目级则用 .claude/skills/motion-logo
+2. 读取 motion-logo/SKILL.md，确认 frontmatter 含 name: motion-logo，并核对 references/ 与 assets/ 下的 4 个文件都在。
+3. 向我汇报：安装的绝对路径、文件清单、以及你打算在什么条件下加载它。
+4. 从此以后，遇到「设计 logo / App 图标 / 吉祥物 / 动效图标 / 解读动效设计案例 / 给现有 logo 改配色」这类请求，
+   先读 SKILL.md 再动手，不要凭记忆发挥。
+```
+
+### B. 无文件系统的 Agent（ChatGPT / Claude 网页版 / 豆包 / Kimi / 通义）
+
+把规范当上下文注入，适用于只能聊天、不能读盘的场景：
+
+```text
+下面是一份「动效 Logo 设计技能」的完整规范。请把它当作本次会话的默认工作流：
+不要摘要、不要复述规范，直接按它执行。规范里所有"必须"都是硬约束。
+
+--- SKILL.md 开始 ---
+（在此粘贴 SKILL.md 全文）
+--- SKILL.md 结束 ---
+
+--- 设计系统开始 ---
+（在此粘贴 references/motion-study-system.md 全文）
+--- 设计系统结束 ---
+
+现在开始第一个任务：<在这里写你的需求>
+```
+
+> 小技巧：文件较长时先只粘 `motion-study-system.md`（参数表），够用了；`SKILL.md` 负责流程，可以口述。
+
+### C. 项目级注入（AGENTS.md / CLAUDE.md / .cursor/rules）
+
+让整个仓库的 Agent 默认带上这套标准：
+
+```markdown
+## Motion Logo 技能
+
+当任务涉及 logo、App 图标、吉祥物、动效图标、动效设计案例解读、给 logo 改配色时：
+1. 先读 `.claude/skills/motion-logo/SKILL.md`，按其 9 步工作流执行，不要跳步。
+2. 设计参数以 `references/motion-study-system.md` 为准：四层材质栈 + 动效硬参数表。
+3. 硬约束：只借结构与手感、禁止复用参考作品的图形/品牌/文案；每个 SVG 必须含
+   `prefers-reduced-motion` 降级；单图标同时运动的元素 ≤2。
+4. 产出后必须做 XML 校验（`[xml]` 解析或等价方式），坏文件不许交付。
+```
+
+### D. 装好之后，日常一句话触发
+
+```text
+用 motion-logo 给「<产品名>」设计 6 个方向的动效图标
+```
+
+```text
+/motion-logo 帮我按这个案例的结构，做一个 <行业> 品牌的动效 Logo
+```
+
+---
+
+## 使用流程
+
+技能内部固定 9 步，你只需要给第 1 步的输入：
+
+| 步 | 做什么 | 你需要提供 |
+|---|---|---|
+| 1 | 澄清需求（一次性问齐） | 品牌名、行业、核心概念、品牌色/官网截图、使用场景 |
+| 2 | 案例解读（可选） | 参考案例链接或截图 |
+| 3 | 概念发散 ≥6 个方向 | —— |
+| 4 | 生成 SVG（四层栈 + 内嵌动效） | —— |
+| 5 | 套用动效硬参数 | —— |
+| 6 | 生成展示页 | 深色舞台 / 浅色官网语境 |
+| 7 | 品牌色对齐 | 官网截图 |
+| 8 | 场景预览（可选） | 一句"做成 XX 场景预览" |
+| 9 | 交付展示页 + 推荐 SVG | —— |
+
+**最省事的起手式**——一句话把 5 个要素塞满，Agent 就不会追问：
+
+```text
+品牌叫「敲着学英语」，做英语打字练习的 Web 产品，核心概念是"敲一下就学会"。
+主色 #2F62E3、深色 #1B2E6E、点缀橙 #FFB020，浅蓝白底。
+要 App 图标 + 网页用，做 6 个方向。
+```
+
+---
+
+## 案例：敲着学英语
+
+这是技能的真实产出，`examples/knock-english/` 里有全部文件，可直接打开对照。
+
+**输入**：一句需求 + 一张官网截图 + 一个参考案例（Figma Motion Study）。
+
+**过程**：先按四步法解读参考案例，抽出「squircle + 渐变底 + 光泽 + 吉祥物 + 发光眼」四层结构，和「错峰入场 / 呼吸 / 眨眼」三段节奏；再围绕"敲键盘 + 学英语"发散 6 个方向；最后用官网截图的三档色重新映射。
+
+**6 个方向**：
+
+| # | 方向 | 概念 | 动效 |
+|---|---|---|---|
+| 01 | 键帽猫 ★ | 猫耳键帽 + 字母 `a`，最贴"敲着学" | breathe + blink |
+| 02 | 打字鹦鹉 | "开口说"，暖橙形象 | float + 振翅 |
+| 03 | 萌鬼光标 | 光标人格化，俏皮 | squash 挤压回弹 |
+| 04 | ABC 机器人 ★ | 金属屏脸 + LED 眼，工具感 | pulse 呼吸灯 + wag 天线 |
+| 05 | 火苗精灵 | 学习热情 | flicker 摇曳 |
+| 06 | 星星精灵 | 掌握时刻，适合 reward | twinkle 闪烁 |
+
+★ = 用户最终选定，并按官网配色重制：亮蓝 `#2F62E3` 做主渐变，深蓝 `#1B2E6E` 做五官，橙色 `#FFB020` 只出现在腮红和天线球上（占比 <5%）。
+
+<p>
+<img src="examples/knock-english/logos/01-keycap-cat.svg" width="88" alt="键帽猫">
+<img src="examples/knock-english/logos/04-robot-abcs.svg" width="88" alt="ABC 机器人">
+<img src="examples/knock-english/logos/02-typing-parrot.svg" width="72" alt="打字鹦鹉">
+<img src="examples/knock-english/logos/03-ghost-keyboard.svg" width="72" alt="萌鬼光标">
+<img src="examples/knock-english/logos/05-flame-sprout.svg" width="72" alt="火苗精灵">
+<img src="examples/knock-english/logos/06-twinkle-star.svg" width="72" alt="星星精灵">
+</p>
+
+**额外两步**（技能里是可选项，但效果最好）：
+
+- `showcase.html` — 展示页同步成官网的浅色蓝白主题，01/04 标"已选"，其余 4 个降为备选。
+- `practice-preview.html` — 把键帽猫放进一个真实练习卡：逐字母判定输入（未敲灰 / 当前蓝光标 / 正确深蓝 / 错误橙波浪线），敲完整句猫跳一下庆祝、状态变 `NICE ✓`，Enter 切下一句。单文件、零依赖。
+
+复现这个案例的 prompt：
+
+```text
+参考 Figma Motion Study 的结构和手感，给「敲着学英语」做动效 Logo。
+产品是英语打字练习网站，核心概念"敲一下就学会"。
+[附官网截图] 用它的配色。
+先给 6 个不同方向，再按我选的做展示页，最后做成句子练习场景预览。
+```
+
+---
+
+## 提示词案例
+
+按场景挑一条改产品名就能用。
+
+**1. 从零设计（信息齐全）**
+
+```text
+用 motion-logo 给「晨读」设计动效 Logo。做冥想+晨间阅读 App，核心概念"每天十分钟"。
+主色想走雾蓝，中性深色，点缀用暖金。要 6 个方向，每个说明为什么这个角色能代表产品。
+```
+
+**2. 只有一句话（让 Agent 自己补全）**
+
+```text
+/motion-logo 给一个叫「Fable」的儿童故事 App 做 logo，动效要可爱但不幼稚。
+缺的信息你按最合理的假设补，最后列出你假设了什么。
+```
+
+**3. 对齐官网配色**
+
+```text
+[附网站截图] 这是我现在的官网风格，把 01 和 04 改成这套配色，展示页也同步过来。
+点缀色只用在小面积元素上。
+```
+
+**4. 解读案例并借鉴（先拆再画）**
+
+```text
+这是我很喜欢的一个动效作品 [链接/截图]。先按四步法解读：一句话总结、好看在哪、
+用了什么技术、如何复用。产出可迁移清单，然后按清单给「<产品>」做一版，
+不要复用它的图形和文案。
+```
+
+**5. 已选方案深化 + 出图**
+
+```text
+01 定了。帮我：① 微调眼睛形状让它更"专注"；② 导出 1024/180/120/60 四个尺寸的 PNG；
+③ 给一套 favicon（含 32px 单色版）。
+```
+
+**6. 场景预览**
+
+```text
+把这个 logo 做成一个"专注计时"场景预览：单文件 HTML，番茄钟倒数，
+完成时猫跳起来庆祝、状态文字变化。风格延续我的官网。
+```
+
+**7. 修手感（太吵）**
+
+```text
+现在动效太多了，看着累。按 motion-study-system.md 的克制原则收敛：
+每个图标只留 1 个循环 + 1 个点缀，幅度不超过 4%，循环周期拉到 6s 以上。
+```
+
+**8. 做一整个品牌家族**
+
+```text
+用同一套四层材质和配色，做 8 个功能图标：首页、课程、复习、成就、设置、搜索、通知、我的。
+要求 8 个能明显看出是一家人，但每个功能一眼可辨。
+```
+
+**9. 只重做展示页**
+
+```text
+logo 不动，把展示页改成深色舞台版，卡片错峰入场，每张卡加概念说明和动效标签。
+```
+
+**10. 加约束的反面写法（更可控）**
+
+```text
+设计一个动效 logo，但：不要渐变球、不要字母组合、不要 3D 拟物过度、
+不要超过 2 个同时运动的元素、不要用参考作品的任何图形。先给我 3 个草图方向再动手。
+```
+
+---
+
+## 设计参数速查
+
+不想读全文档时，记住这几条就够验收：
+
+- 画布 `viewBox="0 0 100 100"`，主体在 `6..94` 区域内，squircle `rx≈24`
+- 渐变只用 2 个 stop，同组图标饱和度/明度一致
+- 高光白带 `opacity 0.18–0.3`，位置在顶部弧形
+- 循环幅度 3–5%，一个完整节奏周期 6–8s
+- 入场 `cubic-bezier(.22,1,.36,1)`，卡片延迟 60–120ms
+- 眨眼用 `steps(1)`，4–4.5s；不要用循环 spring（会晕）
+- 点缀色占比 <5%
+- 每个 SVG 必须有 `@media (prefers-reduced-motion: reduce){ animation: none }`
+
+## FAQ
+
+**为什么输出 SVG 而不是 PNG？**
+矢量可无限缩放、可动画、可版本管理、可 diff。需要位图时再导出，别一开始就锁死分辨率。
+
+**能在 Figma 里用吗？**
+可以。SVG 直接拖进 Figma 就是可编辑矢量；`<style>` 里的动画 Figma 不执行，但图层结构（四层分组）能让你在 Figma 里重新打关键帧。
+
+**动效会不会拖性能？**
+每个图标只有 1–2 个 transform/opacity 动画，走合成层，一个页面放十几个也没问题。真正的问题是"太多动效抢注意力"，不是性能。
+
+**会不会撞脸参考作品？**
+技能把"不可迁移项"写死了：品牌名、文案、具体角色、原配色一律不许复用。案例里 6 个方向都是围绕新产品概念重新想的，配色来自用户自己的官网。
+
+**为什么强制 ≥6 个方向？**
+方向不够多时，模型会给你同一个图形的 6 个参数变体。强制"彼此不同"才能逼出真正的概念差异——而选方案本来就是人的工作。
+
+## License
+
+MIT。随便用、随便改、随便商用，保留版权声明即可。
+
+设计语言提炼自公开的动效设计作品，仅迁移抽象结构与节奏参数，不包含原作品的图形资产。
+
+---
+
+如果这个技能帮你省下了画图标的时间，给个 ⭐ 就行。
