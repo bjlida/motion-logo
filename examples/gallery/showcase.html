@@ -15,44 +15,58 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     -webkit-font-smoothing:antialiased; padding:56px 24px 72px;
   }
-  header{max-width:1080px;margin:0 auto 40px}
+  header,footer{max-width:1120px;margin-left:auto;margin-right:auto}
+  header{margin-bottom:40px}
   .eyebrow{
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent);font-weight:600;margin-bottom:14px;
   }
   h1{font-size:34px;line-height:1.25;margin:0 0 14px;letter-spacing:-.02em;font-weight:650}
   h1 em{font-style:normal;color:var(--muted)}
-  p.lead{margin:0;color:var(--muted);font-size:15px;line-height:1.65;max-width:620px}
+  p.lead{margin:0;color:var(--muted);font-size:15px;line-height:1.65;max-width:640px}
   .grid{
-    max-width:1080px;margin:0 auto;display:grid;gap:18px;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    max-width:1120px;margin:0 auto;display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   }
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;
     opacity:0;transform:translateY(18px);
     animation:in .7s cubic-bezier(.22,1,.36,1) forwards;
     transition:transform .28s ease,border-color .28s ease;
   }
   .card:hover{transform:translateY(-4px);border-color:#334054}
-  .card:nth-child(1){animation-delay:.05s}
-  .card:nth-child(2){animation-delay:.13s}
-  .card:nth-child(3){animation-delay:.21s}
-  .card:nth-child(4){animation-delay:.29s}
+  /* 错峰入场：每卡 +70ms。超过 12 张时按同样的步长继续补 nth-child */
+  .card:nth-child(1){animation-delay:.04s}
+  .card:nth-child(2){animation-delay:.11s}
+  .card:nth-child(3){animation-delay:.18s}
+  .card:nth-child(4){animation-delay:.25s}
+  .card:nth-child(5){animation-delay:.32s}
+  .card:nth-child(6){animation-delay:.39s}
+  .card:nth-child(7){animation-delay:.46s}
+  .card:nth-child(8){animation-delay:.53s}
+  .card:nth-child(9){animation-delay:.60s}
+  .card:nth-child(10){animation-delay:.67s}
   @keyframes in{to{opacity:1;transform:translateY(0)}}
   .icon{
-    width:84px;height:84px;display:block;margin:0 auto 18px;
+    width:82px;height:82px;display:block;margin:0 auto 16px;
     filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));
   }
-  .name{font-size:16px;font-weight:650;margin:0 0 4px;text-align:center;letter-spacing:-.01em}
-  .concept{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 14px;line-height:1.5;min-height:38px}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .name{font-size:15.5px;font-weight:650;margin:0 0 4px;text-align:center;letter-spacing:-.01em}
+  .concept{font-size:12px;color:var(--muted);text-align:center;margin:0 0 13px;line-height:1.5;min-height:52px}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
   .tag{
-    font-size:10.5px;letter-spacing:.02em;padding:4px 8px;border-radius:6px;
+    font-size:10px;letter-spacing:.02em;padding:3px 7px;border-radius:6px;
     background:rgba(47,98,227,.12);color:#8FB4FF;border:1px solid rgba(47,98,227,.25);
   }
   .tag.m{background:rgba(74,227,181,.1);color:#7EE8C6;border-color:rgba(74,227,181,.22)}
-  footer{max-width:1080px;margin:36px auto 0;color:#5E6A7A;font-size:12px;line-height:1.7}
+  footer{margin-top:40px;color:#5E6A7A;font-size:12px;line-height:1.8}
+  footer b{color:#8A97A8;font-weight:600}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#93A1B3}
+  .vocab{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .vocab li{
+    font-size:10.5px;padding:3px 8px;border-radius:5px;background:#11161D;
+    border:1px solid #212934;color:#7EE8C6;
+  }
   @media (prefers-reduced-motion:reduce){
     .card{animation:none;opacity:1;transform:none}
     .card:hover{transform:none}
@@ -62,11 +76,11 @@
 <body>
   <header>
     <div class="eyebrow">motion-logo · gallery</div>
-    <h1>Four brands, one system <em>— different palettes, different beats.</em></h1>
+    <h1>Ten brands, one system <em>— different palettes, different beats.</em></h1>
     <p class="lead">
-      Each icon uses the same four-layer stack (gradient base → gloss → mascot → face)
+      Every icon uses the same four-layer stack (gradient base → gloss → mascot → face)
       and the same squircle geometry. What changes is the color key and which motion
-      vocabulary the character earns. The SVGs animate on their own.
+      vocabulary the character earns. Each SVG animates on its own — no JS, no sprites.
     </p>
   </header>
 
@@ -89,7 +103,7 @@
       <img class="icon" src="sprout.svg" alt="Sprout logo">
       <h2 class="name">Sprout</h2>
       <p class="concept">Habit tracker. Small green proof that the streak is still alive.</p>
-      <div class="tags"><span class="tag">leaf green</span><span class="tag m">breathe 2.8s</span><span class="tag m">leaf sway 2.6s</span></div>
+      <div class="tags"><span class="tag">leaf green</span><span class="tag m">breathe 2.8s</span><span class="tag m">sway 2.6s</span></div>
     </article>
 
     <article class="card">
@@ -98,6 +112,48 @@
       <p class="concept">A terminal with a face. Ships the tool, keeps the personality.</p>
       <div class="tags"><span class="tag">slate + mint</span><span class="tag m">blink 4.5s</span><span class="tag m">caret 1s</span></div>
     </article>
+
+    <article class="card">
+      <img class="icon" src="ember.svg" alt="Ember logo">
+      <h2 class="name">Ember</h2>
+      <p class="concept">Camping and trail guide. The fire you sit next to after the climb.</p>
+      <div class="tags"><span class="tag">ember orange</span><span class="tag m">flicker 2.6s</span><span class="tag m">pulse 2.2s</span></div>
+    </article>
+
+    <article class="card">
+      <img class="icon" src="pulse.svg" alt="Pulse logo">
+      <h2 class="name">Pulse</h2>
+      <p class="concept">Heart-rate and breathing sessions. The beat is the interface.</p>
+      <div class="tags"><span class="tag">rose</span><span class="tag m">heartbeat 1.6s</span><span class="tag m">pulse 2.2s</span></div>
+    </article>
+
+    <article class="card">
+      <img class="icon" src="orbit.svg" alt="Orbit logo">
+      <h2 class="name">Orbit</h2>
+      <p class="concept">Focus timer. One planet, one moon, nothing else in the sky.</p>
+      <div class="tags"><span class="tag">violet</span><span class="tag m">breathe 3s</span><span class="tag m">orbit 9s</span></div>
+    </article>
+
+    <article class="card">
+      <img class="icon" src="ink.svg" alt="Ink logo">
+      <h2 class="name">Ink</h2>
+      <p class="concept">Handwriting notes. One drop, landing softly on the page.</p>
+      <div class="tags"><span class="tag">teal</span><span class="tag m">squash 2.8s</span><span class="tag m">blink 4.4s</span></div>
+    </article>
+
+    <article class="card">
+      <img class="icon" src="tempo.svg" alt="Tempo logo">
+      <h2 class="name">Tempo</h2>
+      <p class="concept">Music practice. Keep time with a note that taps back.</p>
+      <div class="tags"><span class="tag">magenta</span><span class="tag m">bounce 1.2s</span><span class="tag m">pulse 2.6s</span></div>
+    </article>
+
+    <article class="card">
+      <img class="icon" src="crumb.svg" alt="Crumb logo">
+      <h2 class="name">Crumb</h2>
+      <p class="concept">Baking recipes. Something warm is still in the oven.</p>
+      <div class="tags"><span class="tag">terracotta</span><span class="tag m">breathe 2.8s</span><span class="tag m">steam 3.2s</span></div>
+    </article>
   </div>
 
   <footer>
@@ -105,6 +161,12 @@
     <code>examples/gallery/*.svg</code> — open one directly to see the CSS animation,
     or drop it into a page as an <code>&lt;img&gt;</code>. Every file carries a
     <code>prefers-reduced-motion</code> fallback.
+    <p style="margin:16px 0 0"><b>Motion vocabulary covered by this set</b></p>
+    <ul class="vocab">
+      <li>float</li><li>breathe</li><li>flicker</li><li>squash</li><li>bounce</li>
+      <li>heartbeat</li><li>orbit</li><li>steam</li><li>sway</li>
+      <li>blink</li><li>pulse</li><li>caret</li>
+    </ul>
   </footer>
 </body>
 </html>

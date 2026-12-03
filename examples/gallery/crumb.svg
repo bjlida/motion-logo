@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBD9A5"/>
+      <stop offset="1" stop-color="#BE6526"/>
+    </linearGradient>
+    <linearGradient id="bun" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FFE7C4"/>
+      <stop offset="1" stop-color="#E79B57"/>
+    </linearGradient>
+  </defs>
+  <style>
+    /* 待机循环：breathe 面包出炉时轻轻起伏 */
+    .m{transform-box:fill-box;transform-origin:center bottom;animation:breathe 2.8s ease-in-out infinite}
+    /* 弹性点缀：steam 热气上浮（opacity + translateY，不超过 3px） */
+    .steam{animation:steam 3.2s ease-in-out infinite}
+    @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+    @keyframes steam{0%{opacity:.15;transform:translateY(2px)}45%{opacity:.6;transform:translateY(-2px)}100%{opacity:.15;transform:translateY(-4px)}}
+    @media (prefers-reduced-motion:reduce){.m,.steam{animation:none}}
+  </style>
+
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#bg)"/>
+  <path d="M10 30 Q50 8 90 30 L90 26 Q50 4 10 26 Z" fill="#fff" opacity="0.26"/>
+
+  <g class="steam" stroke="#FFF4E2" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M42 41 C38 35 46 31 42 25" opacity="0.6"/>
+    <path d="M50 39 C46 33 54 29 50 22" opacity="0.45"/>
+    <path d="M58 41 C54 35 62 31 58 25" opacity="0.6"/>
+  </g>
+
+  <g class="m">
+    <path d="M28 60 Q28 44 50 44 Q72 44 72 60 Q72 73 50 73 Q28 73 28 60 Z" fill="url(#bun)"/>
+    <path d="M36 50 L44 46.5" stroke="#C7783A" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M50 48.5 L50 45" stroke="#C7783A" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M64 50 L56 46.5" stroke="#C7783A" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    <ellipse cx="43" cy="58" rx="2.9" ry="3.9" fill="#6A3A12"/>
+    <ellipse cx="57" cy="58" rx="2.9" ry="3.9" fill="#6A3A12"/>
+    <circle cx="44" cy="56.5" r="0.95" fill="#fff"/>
+    <circle cx="58" cy="56.5" r="0.95" fill="#fff"/>
+    <path d="M46 64.5 Q50 67.5 54 64.5" stroke="#6A3A12" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="36" cy="62" rx="2.6" ry="1.6" fill="#FF8B6B" opacity="0.5"/>
+    <ellipse cx="64" cy="62" rx="2.6" ry="1.6" fill="#FF8B6B" opacity="0.5"/>
+  </g>
+</svg>

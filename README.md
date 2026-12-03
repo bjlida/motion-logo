@@ -55,13 +55,19 @@ The design language is distilled from animated icon work in the vein of [@ktnr23
 
 ## Gallery
 
-Four fictional brands, one icon each — **the same four-layer structure, different palettes and different motion vocabulary**. Every SVG animates on its own; open one in a browser to see it breathe, float, and blink. The full staggered-entrance page is [`examples/gallery/showcase.html`](examples/gallery/showcase.html).
+Ten fictional brands, one icon each — **the same four-layer structure, different palettes and different motion vocabulary**. Every SVG animates on its own; open one in a browser to see it breathe, float, and blink. The full staggered-entrance page is [`examples/gallery/showcase.html`](examples/gallery/showcase.html).
 
 <p>
-<img src="examples/gallery/nimbus.svg" width="84" alt="Nimbus">
-<img src="examples/gallery/ledger.svg" width="84" alt="Ledger">
-<img src="examples/gallery/sprout.svg" width="84" alt="Sprout">
-<img src="examples/gallery/byte.svg" width="84" alt="Byte">
+<img src="examples/gallery/nimbus.svg" width="62" alt="Nimbus">
+<img src="examples/gallery/ledger.svg" width="62" alt="Ledger">
+<img src="examples/gallery/sprout.svg" width="62" alt="Sprout">
+<img src="examples/gallery/byte.svg" width="62" alt="Byte">
+<img src="examples/gallery/ember.svg" width="62" alt="Ember">
+<img src="examples/gallery/pulse.svg" width="62" alt="Pulse">
+<img src="examples/gallery/orbit.svg" width="62" alt="Orbit">
+<img src="examples/gallery/ink.svg" width="62" alt="Ink">
+<img src="examples/gallery/tempo.svg" width="62" alt="Tempo">
+<img src="examples/gallery/crumb.svg" width="62" alt="Crumb">
 </p>
 
 | Brand | Concept | Palette | Motion |
@@ -70,8 +76,14 @@ Four fictional brands, one icon each — **the same four-layer structure, differ
 | **Ledger** | Expense tracking without the lecture | Amber gold + teal accent | `breathe 2.6s` + `blink 4.4s` |
 | **Sprout** | Habit tracking — a streak that's still alive | Leaf green + sun orange | `breathe 2.8s` + `sway 2.6s` |
 | **Byte** | A terminal with a face; tool-like, not cold | Slate + mint | `blink 4.5s` + `caret 1s` |
+| **Ember** | Camping guide — the fire after the climb | Ember orange → red | `flicker 2.6s` + `pulse 2.2s` |
+| **Pulse** | Heart-rate sessions; the beat is the interface | Rose | `heartbeat 1.6s` + `pulse 2.2s` |
+| **Orbit** | Focus timer — one planet, one moon | Violet → indigo | `breathe 3s` + `orbit 9s` |
+| **Ink** | Handwriting notes; one drop on the page | Teal | `squash 2.8s` + `blink 4.4s` |
+| **Tempo** | Music practice; a note that taps back | Magenta → purple | `bounce 1.2s` + `pulse 2.6s` |
+| **Crumb** | Baking recipes; something warm in the oven | Terracotta | `breathe 2.8s` + `steam 3.2s` |
 
-These aren't parameter tweaks of one shape: a cloud, a coin, a seedling, a terminal window — each earns its own motion vocabulary (float / breathe / sway / caret). All brands are fictional; they exist to show the system carrying across categories.
+These aren't parameter tweaks of one shape: a cloud, a coin, a seedling, a terminal, a flame, a heart, a planet, an ink drop, a music note, a loaf. Each **earns** its motion from what the character physically is — fire flickers, water squashes, a heart beats twice, a note keeps time, a planet orbits. That's the rule the vocabulary table encodes: pick the motion from the character's physics, not from what looks cute. All brands are fictional; they exist to show the system carrying across categories.
 
 ## The method
 
@@ -97,8 +109,14 @@ One sentence: **order, four layers, three motion beats.**
 | Idle | breathe | `scale 1→1.035`, 2.2–3s ease-in-out infinite |
 | Idle | float | `translateY 0→-3px`, 3s |
 | Idle | flicker | `scale 1.04 + rotate -2deg`, origin bottom, 2.6s |
+| Idle | squash | `scale(0.97,1.04)`, origin bottom, 2.8s |
+| Idle | bounce | `translateY 0→-4px`, 1.2s |
+| Idle | heartbeat | `scale 1→1.07→0.99→1.045→1`, 1.6s |
+| Idle | steam | `opacity .15→.6 + translateY +2→-4px`, 3.2s |
 | Accent | blink | `scaleY 1→0.12`, 4–4.5s **steps(1)** |
 | Accent | wag | `rotate ±6deg`, origin bottom, 2.2s |
+| Accent | pulse | `opacity 1↔0.55`, 2.2s |
+| Accent | orbit | `rotate 0→360deg`, 8–9s linear, origin at the planet centre |
 | Page | staggered entrance | `opacity 0→1 + translateY 18px→0`, 0.7s `cubic-bezier(.22,1,.36,1)`, 60–120ms between cards |
 
 Full vocabulary in [`references/motion-study-system.md`](references/motion-study-system.md).
@@ -107,7 +125,7 @@ Full vocabulary in [`references/motion-study-system.md`](references/motion-study
 
 ```
 motion-logo/
-├── SKILL.md                        # Entry point: when to use, 9-step workflow, 4 hard rules
+├── SKILL.md                        # Entry point: when to use, 10-step workflow, 4 hard rules
 ├── references/
 │   ├── case-analysis.md            # Four-step method for reading a motion design case
 │   └── motion-study-system.md      # Composition / material stack / motion table / color model
@@ -119,9 +137,9 @@ motion-logo/
     │   ├── showcase.html
     │   ├── practice-preview.html
     │   └── logos/01..06.svg
-    └── gallery/                    # Four fictional brands, four motion vocabularies
+    └── gallery/                    # Ten fictional brands, ten motion vocabularies
         ├── showcase.html
-        └── nimbus.svg · ledger.svg · sprout.svg · byte.svg
+        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
 ```
 
 ## Install
@@ -212,7 +230,7 @@ Make every agent in the repo follow the same bar:
 
 When a task involves logos, app icons, mascots, animated icons, motion design case
 studies, or recoloring an existing logo:
-1. Read `.claude/skills/motion-logo/SKILL.md` and follow its 9-step workflow. Do not skip steps.
+1. Read `.claude/skills/motion-logo/SKILL.md` and follow its 10-step workflow. Do not skip steps.
 2. Take design parameters from `references/motion-study-system.md`: the four-layer
    material stack and the motion table.
 3. Hard constraints: borrow structure and feel only; never reuse the reference work's
@@ -237,7 +255,7 @@ from this case study
 
 ## Workflow
 
-The skill runs a fixed 9-step process. You only supply the input for step 1.
+The skill runs a fixed 10-step process. You only supply the input for step 1.
 
 | Step | What happens | What you provide |
 |---|---|---|
@@ -365,8 +383,9 @@ countdown, the cat hops when it finishes, status text changes. Keep my site's st
 
 ```text
 There's too much motion now and it's tiring. Tighten it per the restraint rules in
-motion-study-system.md: one loop plus one accent per icon, amplitude under 4%,
-loop cycle stretched to 6s or more.
+motion-study-system.md: keep one idle loop plus one accent per icon, drop everything
+else, amplitude under 4%, and make the accent a discrete steps() blink rather than
+a continuous float.
 ```
 
 **8. Build a whole family**
@@ -392,6 +411,18 @@ no more than 2 elements animating at once, nothing borrowed from the reference. 
 3 sketch directions before you build anything.
 ```
 
+**11. Audit the skill itself before trusting it**
+
+```text
+Before drawing anything, audit this skill. Read SKILL.md, references/ and assets/ and report:
+(1) any rule that contradicts another rule, (2) any step that has no verifiable output,
+(3) placeholders in the templates that aren't documented, (4) anything that breaks when the
+card count exceeds the built-in nth-child delays, (5) claims that are true in theory but
+false in the browser. Fix what you find, then show me the diff.
+```
+
+That last one is worth running once whenever you edit the skill — this repo's own v1.1 came out of exactly that prompt.
+
 ---
 
 ## Cheat sheet
@@ -401,7 +432,7 @@ If you only remember a few lines, these are the ones to check against:
 - Canvas `viewBox="0 0 100 100"`, art inside `6..94`, squircle `rx≈24`
 - Gradients: exactly 2 stops, consistent saturation and lightness across a set
 - Gloss band `opacity 0.18–0.3`, arced, top of the tile
-- Loop amplitude 3–5%, full cycle within 6–8s
+- Loop amplitude 3–5%, single cycle 2.2–3s; the whole set reads as one pass within 6–8s
 - Entrance `cubic-bezier(.22,1,.36,1)`, 60–120ms between cards
 - Blink uses `steps(1)` at 4–4.5s; never a looping spring (it makes people dizzy)
 - Accent color covers <5% of area

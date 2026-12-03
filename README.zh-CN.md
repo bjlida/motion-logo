@@ -55,13 +55,19 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 
 ## 示例画廊
 
-四个虚构品牌，各一个图标——**同一套四层结构，不同的配色与动效词汇**。所有 SVG 内嵌动效，拖进浏览器就能看到呼吸、浮动、眨眼。打开 [`examples/gallery/showcase.html`](examples/gallery/showcase.html) 可看带错峰入场的完整展示页。
+十个虚构品牌，各一个图标——**同一套四层结构，不同的配色与动效词汇**。所有 SVG 内嵌动效，拖进浏览器就能看到呼吸、浮动、眨眼。打开 [`examples/gallery/showcase.html`](examples/gallery/showcase.html) 可看带错峰入场的完整展示页。
 
 <p>
-<img src="examples/gallery/nimbus.svg" width="84" alt="Nimbus">
-<img src="examples/gallery/ledger.svg" width="84" alt="Ledger">
-<img src="examples/gallery/sprout.svg" width="84" alt="Sprout">
-<img src="examples/gallery/byte.svg" width="84" alt="Byte">
+<img src="examples/gallery/nimbus.svg" width="62" alt="Nimbus">
+<img src="examples/gallery/ledger.svg" width="62" alt="Ledger">
+<img src="examples/gallery/sprout.svg" width="62" alt="Sprout">
+<img src="examples/gallery/byte.svg" width="62" alt="Byte">
+<img src="examples/gallery/ember.svg" width="62" alt="Ember">
+<img src="examples/gallery/pulse.svg" width="62" alt="Pulse">
+<img src="examples/gallery/orbit.svg" width="62" alt="Orbit">
+<img src="examples/gallery/ink.svg" width="62" alt="Ink">
+<img src="examples/gallery/tempo.svg" width="62" alt="Tempo">
+<img src="examples/gallery/crumb.svg" width="62" alt="Crumb">
 </p>
 
 | 品牌 | 概念 | 配色 | 动效词汇 |
@@ -70,8 +76,14 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 | **Ledger** | 不唠叨的记账，硬币就是主角 | 琥珀金 + 青绿点缀 | `breathe 2.6s` + `blink 4.4s` |
 | **Sprout** | 习惯打卡，一株还活着的绿 | 叶绿 + 阳光橙 | `breathe 2.8s` + `sway 2.6s` |
 | **Byte** | 有表情的终端，工具感但不冰冷 | 石板灰 + 薄荷绿 | `blink 4.5s` + `caret 1s` |
+| **Ember** | 露营向导，爬完山坐着烤的那堆火 | 余烬橙 → 红 | `flicker 2.6s` + `pulse 2.2s` |
+| **Pulse** | 心率与呼吸训练，节拍就是界面 | 玫瑰红 | `heartbeat 1.6s` + `pulse 2.2s` |
+| **Orbit** | 专注计时，天上只有一颗星一个月亮 | 紫罗兰 → 靛蓝 | `breathe 3s` + `orbit 9s` |
+| **Ink** | 手写笔记，一滴墨轻轻落在纸上 | 青绿 | `squash 2.8s` + `blink 4.4s` |
+| **Tempo** | 音乐练习，一个会回拍子的音符 | 洋红 → 紫 | `bounce 1.2s` + `pulse 2.6s` |
+| **Crumb** | 烘焙食谱，炉子里还有热的东西 | 陶土橙 | `breathe 2.8s` + `steam 3.2s` |
 
-四个方向不是同一图形的参数微调：云、硬币、嫩芽、终端窗口，各自的动效词汇也不同（浮动 / 呼吸 / 摇曳 / 光标闪烁）。品牌均为虚构，用于演示这套系统跨品类的复用能力。
+十个方向不是同一图形的参数微调：云、硬币、嫩芽、终端、火苗、心、星球、墨滴、音符、面包。**动效由角色的物理属性决定**——火会摇、水会被压扁、心会跳两下、音符有拍子、星球会转。词汇表真正编码的就是这条判断：动作从角色的物理来，不从"哪个可爱"来。品牌均为虚构，用于演示这套系统跨品类的复用能力。
 
 ## 核心方法
 
@@ -97,8 +109,14 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 | 待机 | breathe 呼吸 | `scale 1→1.035`，2.2–3s ease-in-out infinite |
 | 待机 | float 浮动 | `translateY 0→-3px`，3s |
 | 待机 | flicker 摇曳 | `scale 1.04 + rotate -2deg`，origin bottom，2.6s |
+| 待机 | squash 挤压 | `scale(0.97,1.04)`，origin bottom，2.8s |
+| 待机 | bounce 弹跳 | `translateY 0→-4px`，1.2s |
+| 待机 | heartbeat 心跳 | `scale 1→1.07→0.99→1.045→1`，1.6s |
+| 待机 | steam 蒸汽 | `opacity .15→.6 + translateY +2→-4px`，3.2s |
 | 点缀 | blink 眨眼 | `scaleY 1→0.12`，4–4.5s **steps(1)** |
 | 点缀 | wag 摆动 | `rotate ±6deg`，origin bottom，2.2s |
+| 点缀 | pulse 呼吸灯 | `opacity 1↔0.55`，2.2s |
+| 点缀 | orbit 环绕 | `rotate 0→360deg`，8–9s linear，origin 为行星圆心 |
 | 页面 | 错峰入场 | `opacity 0→1 + translateY 18px→0`，0.7s `cubic-bezier(.22,1,.36,1)`，卡片延迟 60–120ms |
 
 完整词汇表见 [`references/motion-study-system.md`](references/motion-study-system.md)。
@@ -107,7 +125,7 @@ motion-logo 把设计过程拆成 Agent 能照做的步骤和能验证的参数�
 
 ```
 motion-logo/
-├── SKILL.md                        # 主入口：何时使用 + 9 步工作流 + 4 条硬性规则
+├── SKILL.md                        # 主入口：何时使用 + 10 步工作流 + 4 条硬性规则
 ├── references/
 │   ├── case-analysis.md            # 动效设计案例四步解读法（含 X/Twitter 抓取技巧）
 │   └── motion-study-system.md      # 设计语言：构图/材质栈/动效词汇表/配色模型
@@ -119,9 +137,9 @@ motion-logo/
     │   ├── showcase.html
     │   ├── practice-preview.html
     │   └── logos/01..06.svg
-    └── gallery/                    # 4 个虚构品牌，4 套动效词汇
+    └── gallery/                    # 10 个虚构品牌，10 套动效词汇
         ├── showcase.html
-        └── nimbus.svg · ledger.svg · sprout.svg · byte.svg
+        └── nimbus · ledger · sprout · byte · ember · pulse · orbit · ink · tempo · crumb (.svg)
 ```
 
 ## 安装
@@ -204,7 +222,7 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 ## Motion Logo 技能
 
 当任务涉及 logo、App 图标、吉祥物、动效图标、动效设计案例解读、给 logo 改配色时：
-1. 先读 `.claude/skills/motion-logo/SKILL.md`，按其 9 步工作流执行，不要跳步。
+1. 先读 `.claude/skills/motion-logo/SKILL.md`，按其 10 步工作流执行，不要跳步。
 2. 设计参数以 `references/motion-study-system.md` 为准：四层材质栈 + 动效硬参数表。
 3. 硬约束：只借结构与手感、禁止复用参考作品的图形/品牌/文案；每个 SVG 必须含
    `prefers-reduced-motion` 降级；单图标同时运动的元素 ≤2。
@@ -225,7 +243,7 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 
 ## 使用流程
 
-技能内部固定 9 步，你只需要给第 1 步的输入：
+技能内部固定 10 步，你只需要给第 1 步的输入：
 
 | 步 | 做什么 | 你需要提供 |
 |---|---|---|
@@ -346,7 +364,8 @@ git clone https://github.com/bjlida/motion-logo.git "$env:USERPROFILE\.workbuddy
 
 ```text
 现在动效太多了，看着累。按 motion-study-system.md 的克制原则收敛：
-每个图标只留 1 个循环 + 1 个点缀，幅度不超过 4%，循环周期拉到 6s 以上。
+每个图标只留 1 个循环 + 1 个点缀，其余全删，幅度不超过 4%，
+点缀改成 steps() 的离散眨眼，而不是持续浮动。
 ```
 
 **8. 做一整个品牌家族**
@@ -369,6 +388,17 @@ logo 不动，把展示页改成深色舞台版，卡片错峰入场，每张卡
 不要超过 2 个同时运动的元素、不要用参考作品的任何图形。先给我 3 个草图方向再动手。
 ```
 
+**11. 让它先审计这个技能本身**
+
+```text
+先别画。审计这个 skill：读 SKILL.md、references/ 和 assets/，报告
+(1) 哪条规则和另一条规则矛盾；(2) 哪个步骤没有可验证的产出；
+(3) 模板里有没有没写进文档的占位符；(4) 卡片数超过内置 nth-child 延迟档会出什么问题；
+(5) 有哪些说法理论上成立、浏览器里不成立。发现问题直接修，然后把 diff 给我看。
+```
+
+改完技能就跑一遍这条——本仓库的 v1.1 就是这条提示词跑出来的结果。
+
 ---
 
 ## 设计参数速查
@@ -378,7 +408,7 @@ logo 不动，把展示页改成深色舞台版，卡片错峰入场，每张卡
 - 画布 `viewBox="0 0 100 100"`，主体在 `6..94` 区域内，squircle `rx≈24`
 - 渐变只用 2 个 stop，同组图标饱和度/明度一致
 - 高光白带 `opacity 0.18–0.3`，位置在顶部弧形
-- 循环幅度 3–5%，一个完整节奏周期 6–8s
+- 循环幅度 3–5%，单个循环 2.2–3s；整组看完一轮的感知窗口 6–8s
 - 入场 `cubic-bezier(.22,1,.36,1)`，卡片延迟 60–120ms
 - 眨眼用 `steps(1)`，4–4.5s；不要用循环 spring（会晕）
 - 点缀色占比 <5%

@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
   <!--
     motion-logo 单图标模板（四层材质栈 + 自带动效）
-    使用方法：替换所有 {{TOKEN}}，替换第 4 层吉祥物剪影与五官为具体角色；
-    动效类名按 references/motion-study-system.md 词汇表选择，不需要的可删除。
+    用法：把第③层剪影与第④层五官换成目标角色，再替换下面的占位符。
+    占位符：
+      {{COLOR_LIGHT}}      渐变浅端
+      {{COLOR_PRIMARY}}    渐变深端 / 主色（也用于点题字母）
+      {{COLOR_DEEP}}       五官 / 线条 / 屏体（深色）
+      {{COLOR_TINT}}       主体浅色渐变末端
+      {{COLOR_TINT_DEEP}}  主体底边阴影
+      {{COLOR_ACCENT}}     点缀色（腮红 / 天线球 / 星星，占比 <5%）
+      {{LETTER}}           点题字母；不用就整行删掉，别留空 text 节点
+    动效：待机循环用 .mascot，弹性点缀用 .eye；按 references/motion-study-system.md
+    词汇表替换 keyframes，不需要的类直接删。动画元素合计 ≤2。
   -->
   <defs>
     <!-- 第①层：渐变底色。主色两档，同色系或相邻色系 -->

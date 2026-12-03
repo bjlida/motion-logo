@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="1" stop-color="#E0551F"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#EF4E20"/>
+    </linearGradient>
+  </defs>
+  <style>
+    /* 待机循环：flicker 摇曳（origin bottom，防止火焰飘走） */
+    .m{transform-box:fill-box;transform-origin:center bottom;animation:flicker 2.6s ease-in-out infinite}
+    /* 弹性点缀：火星 pulse（与火焰合计 2 个运动元素） */
+    .spark{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+    @keyframes flicker{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.04) rotate(-2deg)}}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.9)}}
+    @media (prefers-reduced-motion:reduce){.m,.spark{animation:none}}
+  </style>
+
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#bg)"/>
+  <path d="M10 30 Q50 8 90 30 L90 26 Q50 4 10 26 Z" fill="#fff" opacity="0.24"/>
+
+  <g class="m">
+    <path d="M50 16 C54 31 67 39 70 55 C73 71 63 82 50 82 C37 82 27 71 30 55 C33 39 46 31 50 16 Z" fill="url(#flame)"/>
+    <path d="M50 44 C53 51 60 56 60 64 C60 72 55 76 50 76 C45 76 40 72 40 64 C40 56 47 51 50 44 Z" fill="#FFE0AE" opacity="0.34"/>
+    <ellipse cx="44" cy="59" rx="3.4" ry="4.8" fill="#6B1E05"/>
+    <ellipse cx="56" cy="59" rx="3.4" ry="4.8" fill="#6B1E05"/>
+    <circle cx="45.2" cy="57.2" r="1.1" fill="#fff"/>
+    <circle cx="57.2" cy="57.2" r="1.1" fill="#fff"/>
+    <path d="M46 67 Q50 70.5 54 67" stroke="#6B1E05" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="36" cy="66" rx="3" ry="1.8" fill="#FFD36E" opacity="0.5"/>
+    <ellipse cx="64" cy="66" rx="3" ry="1.8" fill="#FFD36E" opacity="0.5"/>
+  </g>
+
+  <circle class="spark" cx="76" cy="26" r="4" fill="#FFE9B0" opacity="0.95"/>
+  <circle cx="24" cy="34" r="2.4" fill="#FFE9B0" opacity="0.6"/>
+</svg>

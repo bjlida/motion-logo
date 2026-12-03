@@ -33,6 +33,10 @@
 | float 浮动 | translateY 0→-3px，3s ease-in-out | 鸟/云/幽灵 |
 | flicker 摇曳 | scale 1.04 + rotate -2deg，origin center bottom，2.6s | 火苗/植物 |
 | twinkle 闪烁 | scale 0.96↔1.04 + rotate ±3deg，3.2s | 星星/高光时刻 |
+| squash 挤压 | scale(0.97,1.04)，origin center bottom，2.8s | 软萌/水滴/团子 |
+| bounce 弹跳 | translateY 0→-4px，1.2s ease-in-out | 音符/球体/有拍子的东西 |
+| heartbeat 心跳 | scale 1→1.07→0.99→1.045→1，1.6s | 心率/健康/紧迫感 |
+| steam 蒸汽 | opacity .15→.6 + translateY +2→-4px，3.2s | 热食/咖啡/出炉 |
 
 ### 弹性点缀（每图标 ≤1 个）
 
@@ -41,8 +45,11 @@
 | blink 眨眼 | scaleY 1→0.12，4–4.5s **steps(1)**，在 92%/95% 处收放 | 有眼睛的角色 |
 | squash 挤压 | scale(0.97, 1.04)，origin center bottom，2.8s | 软萌角色 |
 | wag 摆动 | rotate ±6deg，origin center bottom，2.2s | 天线/尾巴 |
-| pulse 呼吸灯 | opacity 1↔0.55，2.2s | LED/状态点 |
+| pulse 呼吸灯 | opacity 1↔0.55，2.2s | LED/状态点/火星/声波 |
 | blinkCursor 闪标 | opacity steps(1) 1s，50% 处切换 | 输入/光标元素 |
+| orbit 环绕 | rotate 0→360deg，8–9s linear，origin 为**行星圆心**（用 `transform-box:view-box` + `transform-origin:50px 54px`） | 卫星/星球/进度环 |
+
+**选词原则**：词汇必须由"角色的物理属性"决定，不能随便挑。火会摇、水会挤、心跳会跳两次、音符有拍子、云会浮、星球会转——参数表给的是数值，语义匹配靠这一条判。同一个动作在同组里不要用两次，否则整组会"齐步走"。
 
 ### 场景/页面级
 
@@ -55,10 +62,11 @@
 
 ### 实现规则
 
-- SVG 内嵌 `<style>`；动画元素必须设 `transform-box: fill-box` 与正确的 `transform-origin`。
-- 循环幅度 3–5%，宁小勿大；完整节奏周期 6–8s 内。
+- SVG 内嵌 `<style>`；动画元素必须设 `transform-box: fill-box` 与正确的 `transform-origin`。环绕类动效（圆心在角色外部）改用 `transform-box: view-box` + 用户单位坐标（`transform-origin:50px 54px`）。
+- 循环幅度 3–5%，宁小勿大；单个循环周期按上表，**整组错峰后"看完一轮各自动作"的感知窗口 6–8s**。
 - 每个 SVG 末尾附：`@media (prefers-reduced-motion: reduce){ ... animation:none }`。
 - 入场一律 ease-out 类曲线（`.22,1,.36,1`）；循环用对称 ease-in-out；弹性用 steps 或一次性 spring 触发，避免循环 spring（会晕）。
+- 五官（眼睛/嘴/腮红）的坐标必须落在剪影路径内部。腮红飘在渐变底上是这类作品最常见的破绽，交付前逐个目视。
 
 ## 4. 配色策略
 
@@ -69,8 +77,25 @@
 
 ## 5. 概念方向库（发散起点）
 
-围绕"产品概念 + 一个角色 + 一个动作隐喻"组合：
+围绕"产品概念 + 一个角色 + 一个动作隐喻"组合。**动作隐喻先定，图形后画**：先想"这东西会怎么动"，往往比先想"画成什么样"更容易跳出具象。
 
-- 键帽 + 动物（打字 × 亲和）／ 鹦鹉（开口说）／ 幽灵 + 光标（输入人格化）／ 机器人 + LED（工具感）／ 火苗（热情/进度）／ 星星（掌握/成就）／ 水滴（灵感）／ 猫头鹰（智慧）
+| 角色原型 | 动作隐喻 | 适配品类 | 参考动效 |
+|---|---|---|---|
+| 键帽 / 键盘 | 被敲下去又弹回 | 打字、语言学习、输入法 | breathe + blink |
+| 动物（猫/鹦鹉/猫头鹰） | 开口、回头、眨眼 | 陪练、口语、知识 | float / wag + blink |
+| 光标 / 幽灵 | 闪、挤、飘 | 编辑器、输入、隐私 | blinkCursor / float |
+| 机器人 / 屏体 | 天线摆、LED 呼吸 | 工具、自动化、AI | wag + pulse |
+| 火苗 | 摇曳、跳动 | 热情、连续打卡、露营 | flicker |
+| 心形 | 双段心跳 | 健康、心率、情感 | heartbeat + pulse |
+| 星球 + 卫星 | 环绕 | 专注、番茄钟、天文 | orbit + breathe |
+| 水滴 / 墨滴 | 落下、被压扁 | 笔记、写作、清洁 | squash + blink |
+| 音符 | 打拍子 | 音乐、节奏、播客 | bounce + pulse |
+| 面包 / 咖啡 | 冒热气 | 食谱、餐饮、烘焙 | breathe + steam |
+| 云 | 浮 | 天气、云存储、轻松感 | float + blink |
+| 硬币 / 钱包 | 呼吸、闪 | 记账、支付、理财 | breathe + blink |
+| 嫩芽 / 叶子 | 生长、随风 | 习惯、环保、成长 | breathe + sway |
+| 星星 | 闪烁 | 成就、评分、收藏 | twinkle |
 
 每个方向必须回答：**为什么这个角色能代表这个产品？** 答不上来的方向不产出。
+
+一组之内：角色原型不重复、动作隐喻不重复、色相不重复——三条同时满足，才叫"六个方向"而不是"一个方向六个颜色"。
